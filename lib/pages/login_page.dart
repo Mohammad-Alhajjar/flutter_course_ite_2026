@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import 'package:provider_with_rest_api_example/providers/auth_provider.dart';
 
 import '../models/request_models/login_model.dart';
-import '../services/auth_service.dart';
 import 'doctors_page.dart';
 
 class LoginPage extends StatefulWidget {
@@ -16,8 +15,10 @@ class LoginPage extends StatefulWidget {
 class _LoginPageState extends State<LoginPage> {
   TextEditingController email = TextEditingController();
   TextEditingController password = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
+     AuthProvider authProvider = context.watch<AuthProvider>();
     return Scaffold(
       body: Center(
         child: Padding(
@@ -49,8 +50,7 @@ class _LoginPageState extends State<LoginPage> {
                       password: password.text,
                     ),
                   );
-                  bool isLogged = context.watch<AuthProvider>().isLogged;
-                  if (isLogged) {
+                  if (authProvider.isLogged) {
                     Navigator.pushReplacement(
                       context,
                       MaterialPageRoute(builder: (context) => DoctorsPage()),
@@ -59,7 +59,7 @@ class _LoginPageState extends State<LoginPage> {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
                         content: Text(
-                          context.watch<AuthProvider>().errorMessage,
+                          authProvider.errorMessage,
                         ),
                       ),
                     );
