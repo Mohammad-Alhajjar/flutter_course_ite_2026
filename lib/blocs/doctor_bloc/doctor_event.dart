@@ -1,0 +1,6 @@
+part of 'doctor_bloc.dart';
+
+@immutable
+sealed class DoctorEvent {}
+
+final class GetAllDoctorsEvent extends DoctorEvent {}
