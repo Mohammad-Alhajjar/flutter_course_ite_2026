@@ -1,0 +1,234 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#244C3B',
+        'deep-green': '#183629',
+        'sage-green': '#789B83',
+        'warm-gold': '#C49A59',
+        'success': '#2E7D32',
+        'warning': '#ED9D36',
+        'error': '#BA1A1A',
+        'info': '#2879B8',
+        'light-primary': '#244C3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE8E1',
+        'light-on-primary-container': '#183629',
+        'light-secondary': '#789B83',
+        'light-on-secondary': '#121A17',
+        'light-accent': '#C49A59',
+        'light-on-accent': '#202923',
+        'light-background': '#F6F3EC',
+        'light-on-background': '#202923',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#202923',
+        'light-surface-container': '#EFECE4',
+        'light-on-surface-container': '#202923',
+        'light-on-surface-variant': '#5A655E',
+        'light-outline': '#E5E8E3',
+        'light-warning': '#A26B25',
+        'light-success': '#2E7D32',
+        'light-error': '#BA1A1A',
+        'light-info': '#2879B8',
+        'dark-primary': '#789B83',
+        'dark-on-primary': '#121A17',
+        'dark-primary-container': '#244C3B',
+        'dark-on-primary-container': '#F3F5F1',
+        'dark-secondary': '#C49A59',
+        'dark-on-secondary': '#121A17',
+        'dark-accent': '#C49A59',
+        'dark-on-accent': '#121A17',
+        'dark-background': '#121A17',
+        'dark-on-background': '#F3F5F1',
+        'dark-surface': '#1D2923',
+        'dark-on-surface': '#F3F5F1',
+        'dark-surface-container': '#26352D',
+        'dark-on-surface-container': '#F3F5F1',
+        'dark-on-surface-variant': '#B2BDB5',
+        'dark-outline': '#35443B',
+        'dark-warning': '#ED9D36',
+        'dark-success': '#5D9B61',
+        'dark-error': '#D36F6F',
+        'dark-info': '#5192C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-3': '12px',
+        'gutter-md': '16px',
+        'gutter-5': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'subtitle': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'subtitle-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'arabic-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="flex flex-col gap-gutter-lg">
+      <!-- Header -->
+      <header class="flex flex-col gap-gutter-sm pt-gutter-md">
+        <div class="w-12 h-12 rounded-md bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center">
+          <span class="material-symbols-rounded text-headline-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+        </div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background" data-en="Welcome back" data-ar="مرحباً بعودتك">Welcome back</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-en="Sign in with your university member phone number to manage your borrowings." data-ar="سجل الدخول برقم هاتفك الجامعي لإدارة استعاراتك.">Sign in with your university member phone number to manage your borrowings.</p>
+      </header>
+
+      <!-- Form -->
+      <form id="login-form" novalidate class="flex flex-col gap-gutter-md">
+        <!-- Phone Number with Country Code -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="phone-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Phone number" data-ar="رقم الهاتف">Phone number</label>
+          <div class="flex items-stretch gap-gutter-sm">
+            <select aria-label="Country code" class="min-h-[48px] rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-3 text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+              <option value="+966">+966</option>
+              <option value="+1">+1</option>
+              <option value="+44">+44</option>
+              <option value="+971">+971</option>
+            </select>
+            <div class="relative flex-1 flex items-center">
+              <span class="material-symbols-rounded text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-gutter-3 pointer-events-none" aria-hidden="true">phone_android</span>
+              <input id="phone-input" type="tel" inputmode="numeric" value="50 482 9104" placeholder="50 000 0000" class="min-h-[48px] w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline ps-10 pe-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+            </div>
+          </div>
+          <span id="phone-error" role="alert" class="font-label text-label-sm text-light-error dark:text-dark-error flex items-center gap-gutter-xs" hidden>
+            <span class="material-symbols-rounded text-label-lg" aria-hidden="true">error_outline</span>
+            <span data-design-text-token="label-sm" data-en="Please enter a valid 9-digit phone number." data-ar="يرجى إدخال رقم هاتف صحيح مكون من 9 أرقام.">Please enter a valid 9-digit phone number.</span>
+          </span>
+        </div>
+
+        <!-- Password with Show/Hide -->
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="password-input" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Password" data-ar="كلمة المرور">Password</label>
+          <div class="relative flex items-center">
+            <span class="material-symbols-rounded text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-gutter-3 pointer-events-none" aria-hidden="true">lock</span>
+            <input id="password-input" type="password" autocomplete="current-password" value="••••••••" placeholder="Enter password" class="min-h-[48px] w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline ps-10 pe-12 text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary">
+            <button type="button" id="toggle-pw" aria-label="Toggle password visibility" class="w-[44px] h-[44px] absolute end-1 flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant rounded-full hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span id="pw-icon" class="material-symbols-rounded text-title-lg" aria-hidden="true">visibility</span>
+            </button>
+          </div>
+          <span id="pw-error" role="alert" class="font-label text-label-sm text-light-error dark:text-dark-error flex items-center gap-gutter-xs" hidden>
+            <span class="material-symbols-rounded text-label-lg" aria-hidden="true">error_outline</span>
+            <span data-design-text-token="label-sm" data-en="Password must be at least 8 characters." data-ar="يجب أن تكون كلمة المرور 8 أحرف على الأقل.">Password must be at least 8 characters.</span>
+          </span>
+        </div>
+
+        <!-- Remember Me & Forgot Password -->
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <label class="inline-flex items-center gap-gutter-sm min-h-[44px] cursor-pointer">
+            <input type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline text-light-primary focus:ring-light-primary">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-en="Remember me" data-ar="تذكرني">Remember me</span>
+          </label>
+          <a href="#forgot-password" class="min-h-[44px] inline-flex items-center font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
+            <span data-design-text-token="label-lg" data-en="Forgot password?" data-ar="نسيت كلمة المرور؟">Forgot password?</span>
+          </a>
+        </div>
+
+        <!-- Login CTA -->
+        <!-- COMPONENT: button-primary -->
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[48px] px-gutter-lg py-gutter-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:opacity-90">
+          <span data-design-text-token="label-lg" data-en="Sign In to BookNest" data-ar="تسجيل الدخول إلى بوكنست">Sign In to BookNest</span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Footer Create Account Link -->
+    <footer class="pt-gutter-lg text-center">
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span data-design-text-token="body-md" data-en="New to BookNest?" data-ar="جديد في بوكنست؟">New to BookNest?</span>
+        <a href="#register" class="font-label text-label-lg text-light-primary dark:text-dark-primary ms-gutter-xs hover:underline">
+          <span data-design-text-token="label-lg" data-en="Create account" data-ar="إنشاء حساب">Create account</span>
+        </a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var pw = document.getElementById('password-input');
+      var icon = document.getElementById('pw-icon');
+      document.getElementById('toggle-pw').addEventListener('click', function () {
+        var isHidden = pw.type === 'password';
+        pw.type = isHidden ? 'text' : 'password';
+        icon.textContent = isHidden ? 'visibility_off' : 'visibility';
+      });
+      document.getElementById('login-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var phoneVal = document.getElementById('phone-input').value.replace(/\D/g, '');
+        document.getElementById('phone-error').hidden = phoneVal.length >= 9;
+        document.getElementById('pw-error').hidden = pw.value.length >= 8;
+      });
+      try {
+        if (localStorage.getItem('booknest_theme') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('booknest_lang') === 'ar') {
+          document.documentElement.dir = 'rtl';
+          document.documentElement.lang = 'ar';
+          document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.getAttribute('data-ar'); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

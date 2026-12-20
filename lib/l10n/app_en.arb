@@ -1,0 +1,172 @@
+{
+  "@@locale": "en",
+  "appName": "BookNest",
+  "splashInstitutionLabel": "UNIVERSITY LIBRARY",
+  "splashSubtitle": "Academic Library & Borrowing Portal",
+  "splashLoadingLabel": "Preparing your library catalog...",
+  "skip": "Skip",
+  "next": "Next",
+  "getStarted": "Get Started",
+  "onboardingTitle1": "Discover thousands of academic books",
+  "onboardingDesc1": "Browse textbooks, research references, and curated collections across every university department.",
+  "onboardingTitle2": "Borrow books in just a few taps",
+  "onboardingDesc2": "Check real-time shelf availability, transparent borrowing fees, and reserve your copy instantly.",
+  "onboardingTitle3": "Track borrowing and return dates",
+  "onboardingDesc3": "Get timely due-date reminders, view payment receipts, and return books without late surprises.",
+  "loginTitle": "Welcome back",
+  "loginSubtitle": "Sign in with your university member phone number to manage your borrowings.",
+  "phoneNumberLabel": "Phone number",
+  "phoneNumberHint": "50 000 0000",
+  "countryCodeLabel": "Country code",
+  "passwordLabel": "Password",
+  "passwordHint": "Enter password",
+  "togglePasswordVisibility": "Toggle password visibility",
+  "rememberMe": "Remember me",
+  "forgotPassword": "Forgot password?",
+  "forgotPasswordUnavailable": "Password recovery requires backend support. Please contact the library desk.",
+  "signInButton": "Sign In to BookNest",
+  "newToBookNest": "New to BookNest?",
+  "createAccountLink": "Create account",
+  "registerTitle": "Create account",
+  "registerSubtitle": "Join your university library portal",
+  "fullNameLabel": "Full name",
+  "fullNameHint": "Tariq Al-Mansoor",
+  "emailOptionalLabel": "Email address (optional)",
+  "emailHint": "name@university.edu",
+  "confirmPasswordLabel": "Confirm password",
+  "confirmPasswordHint": "Re-enter password",
+  "passwordMinHint": "At least 8 characters",
+  "agreeTerms": "I agree to the BookNest Library Borrowing Terms & Privacy Policy.",
+  "createAccountButton": "Create Account",
+  "validationNameRequired": "Please enter your full name.",
+  "validationPhoneInvalid": "Please enter a valid 9-digit phone number.",
+  "validationEmailInvalid": "Please enter a valid email address.",
+  "validationPasswordMin": "Password must be at least 8 characters.",
+  "validationPasswordsMismatch": "Passwords do not match.",
+  "validationTermsRequired": "Please accept the borrowing terms to continue.",
+  "authInvalidCredentials": "Invalid phone number or password.",
+  "authPhoneAlreadyRegistered": "This phone number is already registered.",
+  "authGenericError": "Something went wrong. Please try again.",
+  "demoAuthBanner": "Mock mode: use any 9-digit phone and 8+ character password to sign in.",
+  "goodMorning": "Good morning,",
+  "notificationsTooltip": "Notifications",
+  "searchPlaceholder": "Search title, author, or ISBN...",
+  "activeBorrowingsLabel": "ACTIVE BORROWINGS",
+  "booksBorrowedCount": "{count, plural, =0{No Books Borrowed} =1{1 Book Borrowed} other{{count} Books Borrowed}}",
+  "@booksBorrowedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "nextDueLabel": "Next due: {date}",
+  "@nextDueLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "noActiveDueDate": "Browse the catalog to borrow your first book.",
+  "trackButton": "Track",
+  "categoriesTitle": "Categories",
+  "seeAll": "See all",
+  "categoryAll": "All Books",
+  "categoryCs": "CS",
+  "categoryCsFull": "Computer Science",
+  "categoryLiterature": "Literature",
+  "categoryScience": "Science",
+  "categoryBusiness": "Business",
+  "featuredBooksTitle": "Featured Books",
+  "popularNowTitle": "Popular Now",
+  "exploreLink": "Explore",
+  "newArrivalBadge": "New Arrival",
+  "recommendedBadge": "Recommended",
+  "waitlistLabel": "Waitlist",
+  "availableBadge": "Available",
+  "unavailableBadge": "Unavailable",
+  "copiesLeftLabel": "{count} copies left",
+  "@copiesLeftLabel": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "oneLeftLabel": "1 left",
+  "reviewsCount": "{count} reviews",
+  "@reviewsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "featuredTitlesCount": "{count, plural, =1{1 title} other{{count} titles}}",
+  "@featuredTitlesCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sortHighestRated": "Highest Rated",
+  "sortAvailableOnly": "Available Only",
+  "sortLowestFee": "Lowest Fee",
+  "toggleViewTooltip": "Toggle grid or list view",
+  "favoriteTooltip": "Toggle favorite",
+  "navHome": "Home",
+  "navExplore": "Explore",
+  "navBorrowings": "Borrowings",
+  "navProfile": "Profile",
+  "emptyBooksTitle": "No books found",
+  "emptyBooksSubtitle": "Try clearing your search or switching filters.",
+  "clearFilters": "Clear filters",
+  "retry": "Retry",
+  "bookDetailsTitle": "Book Details",
+  "isbnLabel": "ISBN",
+  "borrowingFeeLabel": "Borrowing Fee",
+  "borrowingDurationLabel": "Loan Period",
+  "durationDays": "{days} days",
+  "@durationDays": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "borrowNowButton": "Request Borrowing",
+  "reserveWaitlistButton": "Join Waitlist",
+  "borrowConfirmedMessage": "Borrowing request submitted (mock mode).",
+  "waitlistConfirmedMessage": "Added to waitlist (mock mode).",
+  "borrowingsTitle": "My Borrowings",
+  "borrowingsEmptyTitle": "No active borrowings yet",
+  "borrowingsEmptySubtitle": "Requested and active loans will appear here with due dates.",
+  "statusActive": "Active",
+  "statusPending": "Pending",
+  "dueDateLabel": "Due {date}",
+  "@dueDateLabel": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "returnBookButton": "Return Book",
+  "returnConfirmedMessage": "Book return recorded (mock mode).",
+  "profileTitle": "Profile & Settings",
+  "languageSetting": "Language",
+  "englishLabel": "English",
+  "arabicLabel": "العربية",
+  "themeSetting": "Appearance",
+  "themeLight": "Light",
+  "themeDark": "Dark",
+  "themeSystem": "System",
+  "signOutButton": "Sign Out",
+  "backTooltip": "Go back",
+  "mockDataNotice": "Showing local sample catalog data until backend API is connected.",
+  "notificationsEmpty": "You're all caught up on library alerts.",
+  "notificationsTitle": "Notifications",
+  "markAllRead": "Mark all read"
+}

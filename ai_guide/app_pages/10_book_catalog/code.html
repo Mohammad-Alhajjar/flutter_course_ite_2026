@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — Book Catalog</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#244C3B',
+        'deep-green': '#183629',
+        'sage-green': '#789B83',
+        'warm-gold': '#C49A59',
+        'success': '#2E7D32',
+        'warning': '#ED9D36',
+        'error': '#BA1A1A',
+        'info': '#2879B8',
+        'light-primary': '#244C3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE8E1',
+        'light-on-primary-container': '#183629',
+        'light-secondary': '#789B83',
+        'light-on-secondary': '#121A17',
+        'light-accent': '#C49A59',
+        'light-on-accent': '#202923',
+        'light-background': '#F6F3EC',
+        'light-on-background': '#202923',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#202923',
+        'light-surface-container': '#EFECE4',
+        'light-on-surface-container': '#202923',
+        'light-on-surface-variant': '#5A655E',
+        'light-outline': '#E5E8E3',
+        'light-warning': '#A26B25',
+        'light-success': '#2E7D32',
+        'light-error': '#BA1A1A',
+        'light-info': '#2879B8',
+        'dark-primary': '#789B83',
+        'dark-on-primary': '#121A17',
+        'dark-primary-container': '#244C3B',
+        'dark-on-primary-container': '#F3F5F1',
+        'dark-secondary': '#C49A59',
+        'dark-on-secondary': '#121A17',
+        'dark-accent': '#C49A59',
+        'dark-on-accent': '#121A17',
+        'dark-background': '#121A17',
+        'dark-on-background': '#F3F5F1',
+        'dark-surface': '#1D2923',
+        'dark-on-surface': '#F3F5F1',
+        'dark-surface-container': '#26352D',
+        'dark-on-surface-container': '#F3F5F1',
+        'dark-on-surface-variant': '#B2BDB5',
+        'dark-outline': '#35443B',
+        'dark-warning': '#ED9D36',
+        'dark-success': '#5D9B61',
+        'dark-error': '#D36F6F',
+        'dark-info': '#5192C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-3': '12px',
+        'gutter-md': '16px',
+        'gutter-5': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'subtitle': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'subtitle-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'arabic-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col pb-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-gutter-md pt-gutter-md pb-gutter-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-3">
+        <button type="button" aria-label="Go back" class="w-[48px] h-[48px] rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+          <span class="material-symbols-rounded text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+        </button>
+        <div>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background" data-en="Computer Science" data-ar="علوم الحاسب">Computer Science</h1>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">6 featured titles</span>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-xs">
+        <button type="button" id="view-toggle" aria-label="Toggle grid or list view" class="w-[48px] h-[48px] rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+          <span id="view-icon" class="material-symbols-rounded text-title-lg" aria-hidden="true">view_list</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Sort Strip -->
+    <div class="px-gutter-md pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm overflow-x-auto">
+        <button type="button" class="min-h-[36px] px-gutter-3 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md inline-flex items-center gap-gutter-xs shrink-0">
+          <span class="material-symbols-rounded text-label-lg" aria-hidden="true">sort</span>
+          <span data-en="Highest Rated" data-ar="الأعلى تقييماً">Highest Rated</span>
+        </button>
+        <button type="button" class="min-h-[36px] px-gutter-3 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md shrink-0">
+          <span data-en="Available Only" data-ar="المتاح فقط">Available Only</span>
+        </button>
+        <button type="button" class="min-h-[36px] px-gutter-3 rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline text-light-on-surface dark:text-dark-on-surface font-label text-label-md shrink-0">
+          <span data-en="Lowest Fee" data-ar="الأقل رسوماً">Lowest Fee</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Book Grid (toggles to List) -->
+    <main id="catalog-grid" class="px-gutter-md grid grid-cols-2 gap-gutter-3">
+      <!-- Book 1 -->
+      <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm relative">
+        <button type="button" aria-label="Favorite Clean Code" class="fav-btn w-9 h-9 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 border border-light-outline dark:border-dark-outline absolute top-4 end-4 inline-flex items-center justify-center text-light-error dark:text-dark-error">
+          <span class="material-symbols-rounded text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">favorite</span>
+        </button>
+        <img src="images/image_1.png" alt="Clean Code" class="w-full aspect-[2/3] object-cover rounded-sm">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Clean Code</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">Robert C. Martin</p>
+        </div>
+        <div class="flex items-center gap-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+          <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span>4.8</span>
+          <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(312)</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Available</span>
+          <span class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">$2.50</span>
+        </div>
+      </article>
+
+      <!-- Book 2 -->
+      <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm relative">
+        <button type="button" aria-label="Favorite The Pragmatic Programmer" class="fav-btn w-9 h-9 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 border border-light-outline dark:border-dark-outline absolute top-4 end-4 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+        <img src="images/image_2.png" alt="The Pragmatic Programmer" class="w-full aspect-[2/3] object-cover rounded-sm">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Pragmatic Programmer</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">Hunt &amp; Thomas</p>
+        </div>
+        <div class="flex items-center gap-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+          <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span>4.9</span>
+          <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(248)</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Available</span>
+          <span class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">$2.50</span>
+        </div>
+      </article>
+
+      <!-- Book 3 -->
+      <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm relative">
+        <button type="button" aria-label="Favorite Flutter in Action" class="fav-btn w-9 h-9 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 border border-light-outline dark:border-dark-outline absolute top-4 end-4 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+        <img src="images/image_3.png" alt="Flutter in Action" class="w-full aspect-[2/3] object-cover rounded-sm">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Flutter in Action</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">Eric Windmill</p>
+        </div>
+        <div class="flex items-center gap-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+          <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span>4.6</span>
+          <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(118)</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">1 left</span>
+          <span class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">$2.00</span>
+        </div>
+      </article>
+
+      <!-- Book 4 (Unavailable) -->
+      <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm relative">
+        <button type="button" aria-label="Favorite Introduction to Algorithms" class="fav-btn w-9 h-9 rounded-full bg-light-surface/90 dark:bg-dark-surface/90 border border-light-outline dark:border-dark-outline absolute top-4 end-4 inline-flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span class="material-symbols-rounded text-title-lg" aria-hidden="true">favorite</span>
+        </button>
+        <img src="images/image_4.png" alt="Introduction to Algorithms" class="w-full aspect-[2/3] object-cover rounded-sm opacity-80">
+        <div class="flex flex-col gap-0.5">
+          <h2 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Intro to Algorithms</h2>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">Thomas H. Cormen</p>
+        </div>
+        <div class="flex items-center gap-1 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+          <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>
+          <span>4.7</span>
+          <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(410)</span>
+        </div>
+        <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline dark:border-dark-outline">
+          <span class="px-gutter-sm py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-error dark:text-dark-error font-label text-label-sm">Unavailable</span>
+          <span class="font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">$3.50</span>
+        </div>
+      </article>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var grid = document.getElementById('catalog-grid');
+      var icon = document.getElementById('view-icon');
+      var isList = false;
+      document.getElementById('view-toggle').addEventListener('click', function () {
+        isList = !isList;
+        grid.className = isList ? 'px-gutter-md grid grid-cols-1 gap-gutter-3' : 'px-gutter-md grid grid-cols-2 gap-gutter-3';
+        icon.textContent = isList ? 'grid_view' : 'view_list';
+      });
+      try {
+        if (localStorage.getItem('booknest_theme') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('booknest_lang') === 'ar') {
+          document.documentElement.dir = 'rtl';
+          document.documentElement.lang = 'ar';
+          document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.getAttribute('data-ar'); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

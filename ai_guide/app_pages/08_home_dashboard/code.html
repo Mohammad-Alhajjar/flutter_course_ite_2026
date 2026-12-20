@@ -1,0 +1,318 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — Home Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#244C3B',
+        'deep-green': '#183629',
+        'sage-green': '#789B83',
+        'warm-gold': '#C49A59',
+        'success': '#2E7D32',
+        'warning': '#ED9D36',
+        'error': '#BA1A1A',
+        'info': '#2879B8',
+        'light-primary': '#244C3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE8E1',
+        'light-on-primary-container': '#183629',
+        'light-secondary': '#789B83',
+        'light-on-secondary': '#121A17',
+        'light-accent': '#C49A59',
+        'light-on-accent': '#202923',
+        'light-background': '#F6F3EC',
+        'light-on-background': '#202923',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#202923',
+        'light-surface-container': '#EFECE4',
+        'light-on-surface-container': '#202923',
+        'light-on-surface-variant': '#5A655E',
+        'light-outline': '#E5E8E3',
+        'light-warning': '#A26B25',
+        'light-success': '#2E7D32',
+        'light-error': '#BA1A1A',
+        'light-info': '#2879B8',
+        'dark-primary': '#789B83',
+        'dark-on-primary': '#121A17',
+        'dark-primary-container': '#244C3B',
+        'dark-on-primary-container': '#F3F5F1',
+        'dark-secondary': '#C49A59',
+        'dark-on-secondary': '#121A17',
+        'dark-accent': '#C49A59',
+        'dark-on-accent': '#121A17',
+        'dark-background': '#121A17',
+        'dark-on-background': '#F3F5F1',
+        'dark-surface': '#1D2923',
+        'dark-on-surface': '#F3F5F1',
+        'dark-surface-container': '#26352D',
+        'dark-on-surface-container': '#F3F5F1',
+        'dark-on-surface-variant': '#B2BDB5',
+        'dark-outline': '#35443B',
+        'dark-warning': '#ED9D36',
+        'dark-success': '#5D9B61',
+        'dark-error': '#D36F6F',
+        'dark-info': '#5192C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-3': '12px',
+        'gutter-md': '16px',
+        'gutter-5': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'subtitle': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'subtitle-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'arabic-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Bar -->
+    <header class="px-gutter-md pt-gutter-md pb-gutter-3 flex items-center justify-between gap-gutter-3">
+      <div class="flex items-center gap-gutter-3">
+        <img src="images/image_1.png" alt="Tariq Al-Mansoor" class="w-11 h-11 rounded-full object-cover border border-light-outline dark:border-dark-outline">
+        <div class="flex flex-col">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-en="Good morning," data-ar="صباح الخير،">Good morning,</span>
+          <h1 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background" data-en="Tariq Al-Mansoor" data-ar="طارق المنصور">Tariq Al-Mansoor</h1>
+        </div>
+      </div>
+      <a href="#notifications" aria-label="Notifications (3 unread)" class="relative w-[48px] h-[48px] rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+        <span class="material-symbols-rounded text-title-lg text-light-on-surface dark:text-dark-on-surface" aria-hidden="true">notifications</span>
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute top-1.5 end-1.5 min-w-[18px] h-[18px] px-1 rounded-full bg-light-error dark:bg-dark-error text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-sm tabular-nums">3</span>
+      </a>
+    </header>
+
+    <main class="px-gutter-md flex flex-col gap-gutter-lg">
+      <!-- Prominent Search Bar -->
+      <a href="#search" class="min-h-[48px] w-full rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md flex items-center gap-gutter-3 text-light-on-surface-variant dark:text-dark-on-surface-variant shadow-sm">
+        <span class="material-symbols-rounded text-title-lg" aria-hidden="true">search</span>
+        <span data-design-text-token="body-md" class="font-body text-body-md flex-1" data-en="Search title, author, or ISBN..." data-ar="ابحث بالعنوان أو المؤلف أو ISBN...">Search title, author, or ISBN...</span>
+        <span class="material-symbols-rounded text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">filter_list</span>
+      </a>
+
+      <!-- Current Borrowing Summary -->
+      <section aria-label="Current borrowing summary" class="rounded-md bg-forest-green dark:bg-dark-surface-container text-light-on-primary dark:text-dark-on-surface p-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-sage-green dark:text-dark-secondary" data-en="ACTIVE BORROWINGS" data-ar="الاستعارات النشطة">ACTIVE BORROWINGS</span>
+          <p data-design-text-token="title-lg" class="font-title text-title-lg tabular-nums" data-en="2 Books Borrowed" data-ar="كتابان مستعاران">2 Books Borrowed</p>
+          <p data-design-text-token="label-md" class="font-label text-label-md text-light-primary-container dark:text-dark-on-surface-variant" data-en="Next due: Dec 28, 2026 (8 days)" data-ar="الاستحقاق القادم: 28 ديسمبر (8 أيام)">Next due: Dec 28, 2026 (8 days)</p>
+        </div>
+        <a href="#my-borrowings" class="min-h-[44px] px-gutter-md rounded bg-warm-gold text-light-on-accent font-label text-label-lg inline-flex items-center justify-center shrink-0">
+          <span data-design-text-token="label-lg" data-en="Track" data-ar="متابعة">Track</span>
+        </a>
+      </section>
+
+      <!-- Categories Shortcuts -->
+      <section class="flex flex-col gap-gutter-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background" data-en="Categories" data-ar="التصنيفات">Categories</h2>
+          <a href="#categories" class="font-label text-label-lg text-light-primary dark:text-dark-primary" data-en="See all" data-ar="عرض الكل">See all</a>
+        </div>
+        <div class="grid grid-cols-4 gap-gutter-sm">
+          <a href="#cat-cs" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-sm flex flex-col items-center gap-gutter-xs text-center">
+            <span class="material-symbols-rounded text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">code</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-en="CS" data-ar="حاسب">CS</span>
+          </a>
+          <a href="#cat-lit" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-sm flex flex-col items-center gap-gutter-xs text-center">
+            <span class="material-symbols-rounded text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">auto_stories</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-en="Literature" data-ar="أدب">Literature</span>
+          </a>
+          <a href="#cat-sci" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-sm flex flex-col items-center gap-gutter-xs text-center">
+            <span class="material-symbols-rounded text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">science</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-en="Science" data-ar="علوم">Science</span>
+          </a>
+          <a href="#cat-bus" class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-sm flex flex-col items-center gap-gutter-xs text-center">
+            <span class="material-symbols-rounded text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">business_center</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-en="Business" data-ar="أعمال">Business</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Featured Books Carousel -->
+      <section class="flex flex-col gap-gutter-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background" data-en="Featured Books" data-ar="كتب مميزة">Featured Books</h2>
+        </div>
+        <div class="flex gap-gutter-3 overflow-x-auto pb-gutter-xs">
+          <article class="w-40 shrink-0 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm">
+            <img src="images/image_2.png" alt="Clean Code" class="w-full aspect-[2/3] object-cover rounded-sm">
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Clean Code</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">Robert C. Martin</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.8
+              </span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">$2.50</span>
+            </div>
+          </article>
+
+          <article class="w-40 shrink-0 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm">
+            <img src="images/image_3.png" alt="The Pragmatic Programmer" class="w-full aspect-[2/3] object-cover rounded-sm">
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">The Pragmatic Programmer</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">Andrew Hunt</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.9
+              </span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">$2.50</span>
+            </div>
+          </article>
+
+          <article class="w-40 shrink-0 rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm">
+            <img src="images/image_4.png" alt="Atomic Habits" class="w-full aspect-[2/3] object-cover rounded-sm">
+            <div class="flex flex-col gap-0.5">
+              <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Atomic Habits</h3>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-1">James Clear</p>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-xs">
+              <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">
+                <span class="material-symbols-rounded text-label-lg text-warm-gold" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span>4.9
+              </span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">$2.00</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- Popular Books -->
+      <section class="flex flex-col gap-gutter-3">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-background dark:text-dark-on-background" data-en="Popular Now" data-ar="الأكثر طلباً">Popular Now</h2>
+          <a href="#catalog" class="font-label text-label-lg text-light-primary dark:text-dark-primary" data-en="Explore" data-ar="تصفح">Explore</a>
+        </div>
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex items-center gap-gutter-3">
+          <img src="images/image_5.png" alt="Don&#39;t Make Me Think" class="w-16 h-24 object-cover rounded-sm shrink-0">
+          <div class="flex-1 flex flex-col gap-gutter-xs">
+            <h3 data-design-text-token="subtitle-lg" class="font-subtitle text-subtitle-lg text-light-on-surface dark:text-dark-on-surface">Don&#39;t Make Me Think</h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Steve Krug • 195 reviews</p>
+            <div class="flex items-center justify-between">
+              <span class="px-gutter-sm py-0.5 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container font-label text-label-sm">5 copies left</span>
+              <span class="font-label text-label-lg text-light-primary dark:text-dark-primary tabular-nums">$1.50</span>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- New Arrivals & Recommended -->
+      <section class="grid grid-cols-2 gap-gutter-3">
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-en="New Arrival" data-ar="وصل حديثاً">New Arrival</span>
+          <img src="images/image_6.png" alt="Flutter in Action" class="w-full aspect-[2/3] object-cover rounded-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Flutter in Action</h3>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums">$2.00 • 14d</p>
+        </article>
+        <article class="rounded-md bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline p-gutter-3 flex flex-col gap-gutter-sm">
+          <span data-design-text-token="label-sm" class="self-start px-gutter-sm py-0.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-en="Recommended" data-ar="موصى به">Recommended</span>
+          <img src="images/image_7.png" alt="Introduction to Algorithms" class="w-full aspect-[2/3] object-cover rounded-sm">
+          <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface line-clamp-1">Intro to Algorithms</h3>
+          <p data-design-text-token="label-sm" class="font-label text-label-sm text-light-error dark:text-dark-error tabular-nums">Waitlist • $3.50</p>
+        </article>
+      </section>
+    </main>
+
+    <!-- Material Design 3 Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 z-40 max-w-[390px] mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline dark:border-dark-outline px-gutter-sm py-gutter-sm grid grid-cols-4 gap-gutter-xs">
+      <a href="#home" aria-current="page" class="flex flex-col items-center gap-1 text-light-primary dark:text-dark-primary">
+        <span class="px-gutter-md py-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container flex items-center justify-center">
+          <span class="material-symbols-rounded text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm font-semibold" data-en="Home" data-ar="الرئيسية">Home</span>
+      </a>
+      <a href="#explore" class="flex flex-col items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="px-gutter-md py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-rounded text-title-lg" aria-hidden="true">category</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm" data-en="Explore" data-ar="تصفح">Explore</span>
+      </a>
+      <a href="#borrowings" class="flex flex-col items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="px-gutter-md py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-rounded text-title-lg" aria-hidden="true">auto_stories</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm" data-en="Borrowings" data-ar="استعاراتي">Borrowings</span>
+      </a>
+      <a href="#profile" class="flex flex-col items-center gap-1 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="px-gutter-md py-1 rounded-full flex items-center justify-center">
+          <span class="material-symbols-rounded text-title-lg" aria-hidden="true">person</span>
+        </span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm" data-en="Profile" data-ar="حسابي">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('booknest_theme') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('booknest_lang') === 'ar') {
+          document.documentElement.dir = 'rtl';
+          document.documentElement.lang = 'ar';
+          document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.getAttribute('data-ar'); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

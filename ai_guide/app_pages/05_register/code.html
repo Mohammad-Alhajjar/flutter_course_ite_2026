@@ -1,0 +1,225 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — Register</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#244C3B',
+        'deep-green': '#183629',
+        'sage-green': '#789B83',
+        'warm-gold': '#C49A59',
+        'success': '#2E7D32',
+        'warning': '#ED9D36',
+        'error': '#BA1A1A',
+        'info': '#2879B8',
+        'light-primary': '#244C3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE8E1',
+        'light-on-primary-container': '#183629',
+        'light-secondary': '#789B83',
+        'light-on-secondary': '#121A17',
+        'light-accent': '#C49A59',
+        'light-on-accent': '#202923',
+        'light-background': '#F6F3EC',
+        'light-on-background': '#202923',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#202923',
+        'light-surface-container': '#EFECE4',
+        'light-on-surface-container': '#202923',
+        'light-on-surface-variant': '#5A655E',
+        'light-outline': '#E5E8E3',
+        'light-warning': '#A26B25',
+        'light-success': '#2E7D32',
+        'light-error': '#BA1A1A',
+        'light-info': '#2879B8',
+        'dark-primary': '#789B83',
+        'dark-on-primary': '#121A17',
+        'dark-primary-container': '#244C3B',
+        'dark-on-primary-container': '#F3F5F1',
+        'dark-secondary': '#C49A59',
+        'dark-on-secondary': '#121A17',
+        'dark-accent': '#C49A59',
+        'dark-on-accent': '#121A17',
+        'dark-background': '#121A17',
+        'dark-on-background': '#F3F5F1',
+        'dark-surface': '#1D2923',
+        'dark-on-surface': '#F3F5F1',
+        'dark-surface-container': '#26352D',
+        'dark-on-surface-container': '#F3F5F1',
+        'dark-on-surface-variant': '#B2BDB5',
+        'dark-outline': '#35443B',
+        'dark-warning': '#ED9D36',
+        'dark-success': '#5D9B61',
+        'dark-error': '#D36F6F',
+        'dark-info': '#5192C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-3': '12px',
+        'gutter-md': '16px',
+        'gutter-5': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'subtitle': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'subtitle-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'arabic-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col gap-gutter-lg px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Back Bar -->
+    <header class="flex items-center gap-gutter-3">
+      <button type="button" aria-label="Back to login" class="w-[48px] h-[48px] rounded-full bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline inline-flex items-center justify-center">
+        <span class="material-symbols-rounded text-title-lg rtl:rotate-180" aria-hidden="true">arrow_back</span>
+      </button>
+      <div>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background" data-en="Create account" data-ar="إنشاء حساب جديد">Create account</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-en="Join your university library portal" data-ar="انضم إلى بوابة مكتبتك الجامعية">Join your university library portal</p>
+      </div>
+    </header>
+
+    <!-- Registration Form -->
+    <form id="register-form" novalidate class="flex flex-col gap-gutter-md">
+      <!-- Full Name -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Full name" data-ar="الاسم الكامل">Full name</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-rounded text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-gutter-3 pointer-events-none" aria-hidden="true">person</span>
+          <input id="reg-name" type="text" placeholder="Tariq Al-Mansoor" class="min-h-[48px] w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline ps-10 pe-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </label>
+
+      <!-- Phone Number with Country Code -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="reg-phone" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Phone number" data-ar="رقم الهاتف">Phone number</label>
+        <div class="flex items-stretch gap-gutter-sm">
+          <select aria-label="Country code" class="min-h-[48px] rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-3 text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums">
+            <option value="+966">+966</option>
+            <option value="+1">+1</option>
+            <option value="+44">+44</option>
+          </select>
+          <input id="reg-phone" type="tel" inputmode="numeric" placeholder="50 482 9104" class="min-h-[48px] flex-1 rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface tabular-nums focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </div>
+
+      <!-- Optional Email -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Email address (optional)" data-ar="البريد الإلكتروني (اختياري)">Email address (optional)</span>
+        <input type="email" inputmode="email" placeholder="tariq.mansoor@university.edu" class="min-h-[48px] w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline px-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+      </label>
+
+      <!-- Password -->
+      <label class="flex flex-col gap-gutter-xs">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Password" data-ar="كلمة المرور">Password</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-rounded text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-gutter-3 pointer-events-none" aria-hidden="true">lock</span>
+          <input id="reg-pw" type="password" placeholder="At least 8 characters" class="min-h-[48px] w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline ps-10 pe-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+      </label>
+
+      <!-- Confirm Password -->
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="reg-pw2" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-en="Confirm password" data-ar="تأكيد كلمة المرور">Confirm password</label>
+        <div class="relative flex items-center">
+          <span class="material-symbols-rounded text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-gutter-3 pointer-events-none" aria-hidden="true">lock</span>
+          <input id="reg-pw2" type="password" placeholder="Re-enter password" class="min-h-[48px] w-full rounded bg-light-surface dark:bg-dark-surface border border-light-outline dark:border-dark-outline ps-10 pe-gutter-md text-body-md text-light-on-surface dark:text-dark-on-surface focus:border-light-primary focus:ring-1 focus:ring-light-primary">
+        </div>
+        <span id="match-error" role="alert" class="font-label text-label-sm text-light-error dark:text-dark-error flex items-center gap-gutter-xs" hidden>
+          <span class="material-symbols-rounded text-label-lg" aria-hidden="true">error_outline</span>
+          <span data-design-text-token="label-sm" data-en="Passwords do not match." data-ar="كلمتا المرور غير متطابقتين.">Passwords do not match.</span>
+        </span>
+      </div>
+
+      <!-- Terms Checkbox -->
+      <label class="flex items-start gap-gutter-sm py-gutter-xs cursor-pointer">
+        <input id="terms-cb" type="checkbox" class="mt-0.5 w-4 h-4 rounded-sm border-light-outline dark:border-dark-outline text-light-primary focus:ring-light-primary">
+        <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-en="I agree to the BookNest Library Borrowing Terms &amp; Privacy Policy." data-ar="أوافق على شروط الإعارة وسياسة الخصوصية الخاصة بمكتبة بوكنست.">I agree to the BookNest Library Borrowing Terms &amp; Privacy Policy.</span>
+      </label>
+
+      <!-- Submit -->
+      <!-- COMPONENT: button-primary -->
+      <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full min-h-[48px] px-gutter-lg py-gutter-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:opacity-90">
+        <span data-design-text-token="label-lg" data-en="Create Account" data-ar="إنشاء الحساب">Create Account</span>
+      </button>
+    </form>
+  </main>
+
+  <script>
+    (function () {
+      document.getElementById('register-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var pw1 = document.getElementById('reg-pw').value;
+        var pw2 = document.getElementById('reg-pw2').value;
+        document.getElementById('match-error').hidden = pw1.length > 0 && pw1 === pw2;
+      });
+      try {
+        if (localStorage.getItem('booknest_theme') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('booknest_lang') === 'ar') {
+          document.documentElement.dir = 'rtl';
+          document.documentElement.lang = 'ar';
+          document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.getAttribute('data-ar'); });
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

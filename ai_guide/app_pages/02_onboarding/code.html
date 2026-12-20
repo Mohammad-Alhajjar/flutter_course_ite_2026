@@ -1,0 +1,216 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BookNest — Onboarding</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#244C3B',
+        'deep-green': '#183629',
+        'sage-green': '#789B83',
+        'warm-gold': '#C49A59',
+        'success': '#2E7D32',
+        'warning': '#ED9D36',
+        'error': '#BA1A1A',
+        'info': '#2879B8',
+        'light-primary': '#244C3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#DCE8E1',
+        'light-on-primary-container': '#183629',
+        'light-secondary': '#789B83',
+        'light-on-secondary': '#121A17',
+        'light-accent': '#C49A59',
+        'light-on-accent': '#202923',
+        'light-background': '#F6F3EC',
+        'light-on-background': '#202923',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#202923',
+        'light-surface-container': '#EFECE4',
+        'light-on-surface-container': '#202923',
+        'light-on-surface-variant': '#5A655E',
+        'light-outline': '#E5E8E3',
+        'light-warning': '#A26B25',
+        'light-success': '#2E7D32',
+        'light-error': '#BA1A1A',
+        'light-info': '#2879B8',
+        'dark-primary': '#789B83',
+        'dark-on-primary': '#121A17',
+        'dark-primary-container': '#244C3B',
+        'dark-on-primary-container': '#F3F5F1',
+        'dark-secondary': '#C49A59',
+        'dark-on-secondary': '#121A17',
+        'dark-accent': '#C49A59',
+        'dark-on-accent': '#121A17',
+        'dark-background': '#121A17',
+        'dark-on-background': '#F3F5F1',
+        'dark-surface': '#1D2923',
+        'dark-on-surface': '#F3F5F1',
+        'dark-surface-container': '#26352D',
+        'dark-on-surface-container': '#F3F5F1',
+        'dark-on-surface-variant': '#B2BDB5',
+        'dark-outline': '#35443B',
+        'dark-warning': '#ED9D36',
+        'dark-success': '#5D9B61',
+        'dark-error': '#D36F6F',
+        'dark-info': '#5192C6',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-3': '12px',
+        'gutter-md': '16px',
+        'gutter-5': '20px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+      },
+      fontFamily: {
+        'display': ['"Roboto"', 'sans-serif'],
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'subtitle': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'arabic': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'subtitle-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'arabic-md': ['14px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <main class="min-h-[884px] w-full max-w-[390px] mx-auto flex flex-col justify-between px-gutter-md py-gutter-lg" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Skip Action -->
+    <header class="flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-rounded text-title-lg text-light-primary dark:text-dark-primary" aria-hidden="true">menu_book</span>
+        <span data-design-text-token="subtitle-lg" class="font-subtitle text-subtitle-lg text-light-primary dark:text-dark-primary font-semibold">BookNest</span>
+      </div>
+      <button type="button" id="skip-btn" class="min-h-[48px] px-gutter-3 rounded font-label text-label-lg text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-dark-primary">
+        <span data-design-text-token="label-lg" data-en="Skip" data-ar="تخطي">Skip</span>
+      </button>
+    </header>
+
+    <!-- Slide Content -->
+    <section class="flex flex-col items-center text-center gap-gutter-lg my-auto py-gutter-md">
+      <div class="w-full aspect-[4/3] rounded-xl overflow-hidden bg-light-surface-container dark:bg-dark-surface-container border border-light-outline dark:border-dark-outline shadow-sm">
+        <img src="images/image_1.png" alt="University library reading nook illustration" class="w-full h-full object-cover">
+      </div>
+
+      <!-- Slide 1 -->
+      <div id="slide-0" class="flex flex-col gap-gutter-sm px-gutter-sm">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background text-balance" data-en="Discover thousands of academic books" data-ar="اكتشف آلاف الكتب الأكاديمية">Discover thousands of academic books</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-en="Browse textbooks, research references, and curated collections across every university department." data-ar="تصفح المقررات والمراجع البحثية والمجموعات المختارة في جميع أقسام الجامعة.">Browse textbooks, research references, and curated collections across every university department.</p>
+      </div>
+
+      <!-- Slide 2 -->
+      <div id="slide-1" class="flex flex-col gap-gutter-sm px-gutter-sm" hidden>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background text-balance" data-en="Borrow books in just a few taps" data-ar="استعر الكتب بلمسات بسيطة">Borrow books in just a few taps</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-en="Check real-time shelf availability, transparent borrowing fees, and reserve your copy instantly." data-ar="تحقق من توفر النسخ لحظياً ورسوم الإعارة الشفافة واحجز نسختك فوراً.">Check real-time shelf availability, transparent borrowing fees, and reserve your copy instantly.</p>
+      </div>
+
+      <!-- Slide 3 -->
+      <div id="slide-2" class="flex flex-col gap-gutter-sm px-gutter-sm" hidden>
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-background dark:text-dark-on-background text-balance" data-en="Track borrowing and return dates" data-ar="تابع مواعيد الإعارة والإرجاع">Track borrowing and return dates</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-en="Get timely due-date reminders, view payment receipts, and return books without late surprises." data-ar="احصل على تنبيهات الاستحقاق وإيصالات الدفع وأعد الكتب في موعدها بسهولة.">Get timely due-date reminders, view payment receipts, and return books without late surprises.</p>
+      </div>
+
+      <!-- Step Dots -->
+      <div class="flex items-center gap-gutter-sm" role="tablist" aria-label="Onboarding slides">
+        <button type="button" data-dot="0" aria-label="Slide 1" class="w-6 h-2 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change"></button>
+        <button type="button" data-dot="1" aria-label="Slide 2" class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline transition-colors duration-state-change"></button>
+        <button type="button" data-dot="2" aria-label="Slide 3" class="w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline transition-colors duration-state-change"></button>
+      </div>
+    </section>
+
+    <!-- Primary Footer Action -->
+    <footer class="flex flex-col gap-gutter-3">
+      <!-- COMPONENT: button-primary -->
+      <button id="next-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-[48px] px-gutter-lg py-gutter-3 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg inline-flex items-center justify-center gap-gutter-sm transition-colors duration-state-change hover:opacity-90">
+        <span id="next-label" data-design-text-token="label-lg">Next</span>
+        <span class="material-symbols-rounded text-title-lg rtl:rotate-180" aria-hidden="true">arrow_forward</span>
+      </button>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var current = 0;
+      var slides = [document.getElementById('slide-0'), document.getElementById('slide-1'), document.getElementById('slide-2')];
+      var dots = document.querySelectorAll('[data-dot]');
+      var nextLabel = document.getElementById('next-label');
+      function show(idx) {
+        current = idx;
+        slides.forEach(function (s, i) { s.hidden = i !== idx; });
+        dots.forEach(function (d, i) {
+          d.className = i === idx
+            ? 'w-6 h-2 rounded-full bg-light-primary dark:bg-dark-primary transition-colors duration-state-change'
+            : 'w-2 h-2 rounded-full bg-light-outline dark:bg-dark-outline transition-colors duration-state-change';
+        });
+        var isAr = document.documentElement.lang === 'ar';
+        nextLabel.textContent = idx === 2 ? (isAr ? 'ابدأ الآن' : 'Get Started') : (isAr ? 'التالي' : 'Next');
+      }
+      dots.forEach(function (d) { d.addEventListener('click', function () { show(Number(d.getAttribute('data-dot'))); }); });
+      document.getElementById('next-btn').addEventListener('click', function () {
+        if (current < 2) show(current + 1);
+      });
+      document.getElementById('skip-btn').addEventListener('click', function () { show(2); });
+      try {
+        if (localStorage.getItem('booknest_theme') === 'dark') document.documentElement.classList.add('dark');
+        if (localStorage.getItem('booknest_lang') === 'ar') {
+          document.documentElement.dir = 'rtl';
+          document.documentElement.lang = 'ar';
+          document.querySelectorAll('[data-ar]').forEach(function (el) { el.textContent = el.getAttribute('data-ar'); });
+          show(0);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>
