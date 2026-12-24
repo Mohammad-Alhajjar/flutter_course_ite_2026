@@ -1,0 +1,563 @@
+{
+  "brand": "BookNest Admin",
+  "university": "Al-Noor University",
+  "admin": {
+    "name": "Dr. Tariq Al-Mansoor",
+    "role": "Chief Librarian",
+    "initials": "TM"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "books": "Books Management",
+    "members": "Members Management",
+    "borrowings": "Borrowings & Returns",
+    "reservations": "Reservations & Payments",
+    "reports": "Reports & Analytics",
+    "help": "Help & Support",
+    "settings": "Settings",
+    "profile": "Admin Profile",
+    "logout": "Logout",
+    "primary_label": "Primary navigation",
+    "utility_label": "Account and support",
+    "toggle_sidebar": "Toggle sidebar",
+    "open_menu": "Open navigation menu",
+    "close_menu": "Close navigation menu"
+  },
+  "header": {
+    "breadcrumb_label": "Breadcrumb",
+    "search_placeholder": "Search books, members, ISBN...",
+    "search_label": "Search the library",
+    "switch_language": "Switch language",
+    "toggle_theme": "Toggle theme",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "notifications": "Notifications"
+  },
+  "actions": {
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "export_summary": "Export Summary"
+  },
+  "messages": {
+    "section_unavailable": "This section is not available yet.",
+    "search_unavailable": "Global search is not available yet.",
+    "summary_copied": "Summary copied to clipboard.",
+    "summary_copy_failed": "Could not copy the summary."
+  },
+  "common": {
+    "cancel": "Cancel",
+    "close": "Close",
+    "not_available": "—"
+  },
+  "months": {
+    "jan": "Jan",
+    "feb": "Feb",
+    "mar": "Mar",
+    "apr": "Apr",
+    "may": "May",
+    "jun": "Jun",
+    "jul": "Jul",
+    "aug": "Aug",
+    "sep": "Sep",
+    "oct": "Oct",
+    "nov": "Nov",
+    "dec": "Dec"
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "subtitle": "Welcome back, Administrator. Here is today's library operations overview.",
+    "date_range_label": "Date range",
+    "range": {
+      "last_30_days": "Last 30 Days ({start} – {end})",
+      "fall_semester": "Fall Semester {year}",
+      "academic_year": "Academic Year {year}"
+    },
+    "kpi": {
+      "total_books": "Total Books",
+      "titles_owned": "{count} titles",
+      "total_members": "Total Members",
+      "active_members": "{count} active",
+      "active_borrowings": "Active Borrowings",
+      "pending_requests": "{count} pending",
+      "overdue_books": "Overdue Books",
+      "overdue_rate": "{percent}% overdue rate",
+      "available_copies": "Available Copies",
+      "in_stock": "{percent}% in stock",
+      "total_revenue": "Total Revenue",
+      "fees_and_fines": "fees & fines"
+    },
+    "charts": {
+      "borrowings_title": "Borrowings Overview",
+      "borrowings_subtitle": "Monthly circulation volume ({range})",
+      "average_per_month": "Avg {value}/mo",
+      "borrowings_semantics": "Monthly borrowings bar chart",
+      "categories_title": "Books by Category",
+      "titles": "Titles",
+      "category_other": "Other",
+      "categories_semantics": "Books by category donut chart",
+      "categories_empty": "No categories or books yet.",
+      "revenue_title": "Monthly Revenue",
+      "revenue_subtitle": "Borrowing fees & late penalties",
+      "revenue_total": "{amount} total",
+      "revenue_semantics": "Monthly revenue line chart"
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "subtitle": "Latest circulation events and payments across campus",
+      "view_all": "View All",
+      "empty": "No recent activity in this period.",
+      "columns": {
+        "member": "Member Name",
+        "activity": "Activity",
+        "book_title": "Book Title",
+        "date": "Date",
+        "status": "Status"
+      }
+    },
+    "due": {
+      "title": "Upcoming Due Dates",
+      "window": "Next 48h",
+      "empty": "No books are due in the next 48 hours."
+    },
+    "popular": {
+      "title": "Most Borrowed Books",
+      "loans": "{count} loans",
+      "empty": "No borrowing records yet."
+    },
+    "notifications": {
+      "title": "Recent Notifications",
+      "empty": "No notifications.",
+      "overdue": "{count} overdue notices need attention.",
+      "added_books": "{count} new titles were added in the last 7 days.",
+      "pending": "{count} borrowing requests are waiting for approval."
+    }
+  },
+  "activity": {
+    "borrowed": "Borrowed",
+    "returned": "Returned",
+    "requested": "Requested",
+    "overdue": "Overdue"
+  },
+  "status": {
+    "pending": "Pending",
+    "active": "Active",
+    "completed": "Completed",
+    "overdue": "Overdue"
+  },
+  "books": {
+    "title": "Books Management",
+    "subtitle": "Manage your library collection and book inventory.",
+    "add": "Add New Book",
+    "edit": "Edit Book",
+    "stat": {
+      "total_books": "Total Books",
+      "available_copies": "Available Copies",
+      "borrowed_copies": "Borrowed Copies",
+      "out_of_stock": "Out of Stock"
+    },
+    "filter": {
+      "search_hint": "Search by title, author, or ISBN...",
+      "category_label": "Category filter",
+      "all_categories": "All Categories",
+      "availability_label": "Availability filter",
+      "all_availability": "All Availability",
+      "sort_label": "Sort by",
+      "sort_popularity": "Sort: Popularity",
+      "sort_title": "Sort: Title (A–Z)",
+      "sort_newest": "Sort: Newest",
+      "clear": "Clear Filters"
+    },
+    "availability": {
+      "available": "Available",
+      "partial": "Partially Available",
+      "unavailable": "Unavailable"
+    },
+    "columns": {
+      "book": "Book",
+      "author": "Author",
+      "isbn": "ISBN",
+      "category": "Category",
+      "copies": "Copies",
+      "fee": "Fee",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "view_details": "View details",
+      "edit": "Edit book",
+      "delete": "Delete book"
+    },
+    "pagination": {
+      "showing": "Showing {start}–{end} of {total} books",
+      "per_page_label": "Rows per page",
+      "per_page": "{count} / page",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "empty": "No books match your search and filters.",
+    "form": {
+      "title_new": "Add New Book",
+      "title_edit": "Edit Book",
+      "subtitle": "Duplicate ISBNs are automatically prevented.",
+      "field_title": "Book Title",
+      "field_title_hint": "e.g., Operating System Concepts",
+      "field_author": "Author",
+      "field_isbn": "ISBN",
+      "field_category": "Category",
+      "field_category_hint": "e.g., Computer Science",
+      "field_total": "Total Copies",
+      "field_fee": "Borrowing Fee (USD)",
+      "save": "Save Book"
+    },
+    "detail": {
+      "title": "Book Details",
+      "author": "Author",
+      "category": "Category",
+      "isbn": "ISBN",
+      "copies": "Available / total copies",
+      "borrowed": "Borrowed copies",
+      "fee": "Borrowing fee",
+      "loans": "Total loans",
+      "added": "Added"
+    },
+    "errors": {
+      "title_required": "Enter the book title.",
+      "isbn_invalid": "Enter a valid ISBN (10 to 13 digits).",
+      "isbn_duplicate": "This ISBN already exists.",
+      "total_invalid": "Total copies must be 0 or more.",
+      "fee_invalid": "Borrowing fee must be 0 or more."
+    },
+    "messages": {
+      "saved": "Book saved.",
+      "deleted": "Book deleted."
+    },
+    "confirm_delete": {
+      "title": "Delete Book Record?",
+      "message": "This will permanently remove the title from the active catalogue. Active borrowings must be returned first.",
+      "action": "Delete Book"
+    }
+  },
+  "members": {
+    "title": "Members Management",
+    "subtitle": "Manage registered members and their library accounts.",
+    "add": "Add New Member",
+    "stat": {
+      "total": "Total Members",
+      "active": "Active Members",
+      "suspended": "Suspended Members",
+      "new_this_month": "New This Month"
+    },
+    "filter": {
+      "search_hint": "Search by name, phone number, or email...",
+      "status_label": "Account status",
+      "all_statuses": "All Account Statuses",
+      "date_hint": "Registration date",
+      "clear_date": "Clear date filter"
+    },
+    "status": {
+      "active": "Active",
+      "suspended": "Suspended"
+    },
+    "columns": {
+      "member": "Member",
+      "contact": "Phone / Email",
+      "registered": "Registered",
+      "loans": "Loans",
+      "fines": "Fines",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "actions": {
+      "suspend": "Suspend",
+      "activate": "Activate",
+      "edit_info": "Edit Info",
+      "suspend_account": "Suspend Account",
+      "activate_account": "Activate Account"
+    },
+    "profile": {
+      "total_borrowings": "Total Borrowings",
+      "outstanding_fees": "Outstanding Fees",
+      "currently_borrowed": "Currently Borrowed ({count})",
+      "no_current_loans": "No active loans.",
+      "due_date": "Due {date}"
+    },
+    "empty": "No members match your search and filters.",
+    "form": {
+      "title_new": "Add New Member",
+      "title_edit": "Edit Member",
+      "name": "Full Name",
+      "email": "Email",
+      "phone": "Phone",
+      "status": "Account Status",
+      "save": "Save Member"
+    },
+    "errors": {
+      "name_required": "Enter the member name.",
+      "email_invalid": "Enter a valid email address."
+    },
+    "messages": {
+      "saved": "Member saved.",
+      "status_updated": "Member status updated."
+    },
+    "confirm_suspend": {
+      "title": "Confirm Account Suspension",
+      "message": "Suspending this member account immediately blocks new borrowing and reservation requests until reactivated."
+    },
+    "confirm_activate": {
+      "title": "Activate Member Account?",
+      "message": "The member can borrow and reserve books again."
+    }
+  },
+  "borrowings": {
+    "title": "Borrowings & Returns",
+    "subtitle": "Track book loans, returns, and overdue items.",
+    "stat": {
+      "pending": "Pending Requests",
+      "active": "Active Borrowings",
+      "returned": "Returned Books",
+      "overdue": "Overdue Borrowings"
+    },
+    "tabs": {
+      "pending": "Pending Requests ({count})",
+      "active": "Active Borrowings",
+      "returned": "Returned",
+      "overdue": "Overdue ({count})"
+    },
+    "columns": {
+      "id": "ID",
+      "member": "Member",
+      "book": "Book Title",
+      "due": "Due Date",
+      "fee": "Fee",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "due": {
+      "in_days": "({count}d)",
+      "days_left": "{count}d left",
+      "days_overdue": "{count}d overdue",
+      "due_today": "Due today"
+    },
+    "actions": {
+      "approve": "Approve",
+      "reject": "Reject",
+      "confirm_return": "Confirm Return",
+      "register_return": "Register Return",
+      "approve_request": "Approve Request",
+      "reject_request": "Reject Request"
+    },
+    "detail": {
+      "title": "Borrowing Details",
+      "member": "Member",
+      "book": "Book",
+      "borrow_date": "Borrowing Date",
+      "expected_return": "Expected Return",
+      "fee": "Borrowing Fee",
+      "penalty": "Late Penalty"
+    },
+    "timeline": {
+      "title": "Timeline",
+      "empty": "No events yet.",
+      "request": "Request submitted",
+      "approved": "Request approved",
+      "returned": "Return registered"
+    },
+    "empty": "No borrowings in this list.",
+    "confirm_approve": {
+      "title": "Approve Borrowing Request?",
+      "message": "Confirm issuing {book} to {member} for 14 days (Fee: {fee})."
+    },
+    "confirm_reject": {
+      "title": "Reject Borrowing Request?",
+      "message": "The member will be notified and the request will be removed."
+    },
+    "confirm_return": {
+      "title": "Register Return?",
+      "message": "Confirm that {book} was returned by {member}."
+    },
+    "messages": {
+      "approved": "Borrowing request approved.",
+      "rejected": "Borrowing request rejected.",
+      "returned": "Return registered."
+    },
+    "errors": {
+      "no_copies": "No copies are available for this book.",
+      "not_pending": "This request is no longer pending.",
+      "already_returned": "This book is already returned.",
+      "not_found": "This borrowing record no longer exists."
+    }
+  },
+  "reservations": {
+    "title": "Reservations & Payments",
+    "subtitle": "Manage book reservation queues and verified financial transactions.",
+    "tabs": {
+      "reservations": "Book Reservations",
+      "payments": "Payment Management"
+    },
+    "stat": {
+      "total": "Total Reservations",
+      "pending": "Pending Reservations",
+      "ready": "Ready for Pickup",
+      "cancelled": "Cancelled Reservations"
+    },
+    "queue_title": "Book Reservations Queue",
+    "columns": {
+      "id": "Reservation ID",
+      "member": "Member",
+      "book": "Book Title",
+      "expires": "Expires",
+      "queue": "Queue",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "pending": "Pending",
+      "ready": "Ready for Pickup",
+      "completed": "Completed",
+      "cancelled": "Cancelled"
+    },
+    "actions": {
+      "approve": "Approve",
+      "complete": "Mark Completed"
+    },
+    "empty": "No reservations yet.",
+    "messages": {
+      "approved": "Reservation approved. The book is ready for pickup.",
+      "completed": "Reservation completed."
+    },
+    "errors": {
+      "not_pending": "This reservation cannot be approved.",
+      "not_ready": "This reservation is not ready for pickup.",
+      "not_found": "This reservation no longer exists."
+    }
+  },
+  "payments": {
+    "title": "Payment Management",
+    "export": "Export Records",
+    "stat": {
+      "total_revenue": "Total Revenue",
+      "borrowing_fees": "Borrowing Fees",
+      "late_penalties": "Late Penalties",
+      "pending": "Pending Payments"
+    },
+    "columns": {
+      "id": "Transaction ID",
+      "member": "Member",
+      "type": "Type",
+      "amount": "Amount",
+      "method": "Method",
+      "status": "Status",
+      "receipt": "Receipt"
+    },
+    "types": {
+      "borrowing_fee": "Borrowing Fee",
+      "late_penalty": "Late Return Penalty",
+      "other": "Other"
+    },
+    "status": {
+      "paid": "Paid",
+      "pending": "Pending",
+      "failed": "Failed"
+    },
+    "receipt": {
+      "view": "View Receipt",
+      "awaiting": "Awaiting confirmation",
+      "declined": "Declined",
+      "title": "Transaction Receipt • {id}",
+      "member": "Member",
+      "book": "Related Book",
+      "type": "Payment Type",
+      "amount": "Confirmed Amount"
+    },
+    "empty": "No payments yet.",
+    "messages": {
+      "exported": "Payment records copied to clipboard.",
+      "export_failed": "Could not copy the payment records."
+    }
+  },
+  "reports": {
+    "title": "Reports & Analytics",
+    "subtitle": "Monitor library performance and generate operational reports.",
+    "filter": {
+      "range": "Date range preset",
+      "range_last_30": "Last 30 Days",
+      "range_fall": "Fall Semester ({range})",
+      "range_year": "Academic Year {year}",
+      "start": "Start date",
+      "end": "End date",
+      "category": "Book category",
+      "type": "Report type",
+      "type_all": "All Report Types"
+    },
+    "categories": {
+      "circulation": "Circulation",
+      "financial": "Financial",
+      "members": "Members"
+    },
+    "kpi": {
+      "total_borrowings": "Total Borrowings",
+      "total_returns": "Total Returns",
+      "avg_duration": "Avg. Duration",
+      "avg_days": "{value} days",
+      "overdue_rate": "Overdue Rate",
+      "total_revenue": "Total Revenue",
+      "active_members": "Active Members"
+    },
+    "charts": {
+      "borrowings_title": "Borrowings vs. Returns",
+      "legend_borrowed": "Borrowed",
+      "legend_returned": "Returned",
+      "semantics": "Borrowings and returns comparison chart",
+      "popular_title": "Most Borrowed Books",
+      "popular_empty": "No borrowing records yet."
+    },
+    "generated": {
+      "title": "Generated Reports"
+    },
+    "columns": {
+      "name": "Report Name",
+      "category": "Category",
+      "date": "Generated Date",
+      "period": "Period",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "status": {
+      "ready": "Ready"
+    },
+    "names": {
+      "circulation": "Circulation Audit",
+      "revenue": "Revenue & Penalties Ledger",
+      "overdue": "Overdue Items Report",
+      "members": "Members Summary"
+    },
+    "actions": {
+      "view": "View",
+      "csv": "CSV"
+    },
+    "csv": {
+      "column": "Metric",
+      "value": "Value"
+    },
+    "empty": "No reports match the selected filters.",
+    "errors": {
+      "range_invalid": "The start date must be before the end date."
+    },
+    "messages": {
+      "csv_copied": "CSV copied to clipboard.",
+      "csv_failed": "Could not copy the CSV."
+    }
+  },
+  "states": {
+    "loading": "Loading dashboard...",
+    "error_title": "Could not load the dashboard",
+    "loading_generic": "Loading...",
+    "error_generic": "Could not load this page"
+  },
+  "errors": {
+    "network": "Check your internet connection and try again.",
+    "permission": "You do not have permission to read this data.",
+    "index_required": "The database needs an index for this query. Check the Firestore index settings.",
+    "unexpected": "Something went wrong. Try again."
+  }
+}

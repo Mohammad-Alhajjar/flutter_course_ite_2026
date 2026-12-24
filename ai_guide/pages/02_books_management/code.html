@@ -1,0 +1,611 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Books Management — BookNest Admin</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'forest-green': '#244C3B',
+        'deep-green': '#183629',
+        'sage-green': '#789B83',
+        'warm-gold': '#C49A59',
+        'success': '#2E7D32',
+        'on-success': '#FFFFFF',
+        'success-container': '#E8F5E9',
+        'on-success-container': '#1B5E20',
+        'warning': '#ED9D36',
+        'on-warning': '#281800',
+        'warning-container': '#FFF3E0',
+        'on-warning-container': '#604106',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'info': '#2879B8',
+        'on-info': '#FFFFFF',
+        'info-container': '#E3F2FD',
+        'on-info-container': '#0D47A1',
+        'light-primary': '#244C3B',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-hover': '#183629',
+        'light-primary-container': '#C0ECD5',
+        'light-on-primary-container': '#0D3728',
+        'light-secondary': '#446650',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#E6EFE9',
+        'light-on-secondary-container': '#163724',
+        'light-tertiary': '#7A581E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#F7EFE0',
+        'light-on-tertiary-container': '#432C00',
+        'light-background': '#F6F3EC',
+        'light-on-background': '#202923',
+        'light-surface': '#FFFFFF',
+        'light-surface-container-low': '#FAF8F4',
+        'light-surface-container': '#F0EDE5',
+        'light-surface-container-high': '#E6E3DA',
+        'light-on-surface': '#202923',
+        'light-on-surface-variant': '#6B756F',
+        'light-outline': '#6B756F',
+        'light-outline-variant': '#E5E8E3',
+        'dark-primary': '#A5D0BA',
+        'dark-on-primary': '#0D3728',
+        'dark-primary-hover': '#8AB49F',
+        'dark-primary-container': '#244C3B',
+        'dark-on-primary-container': '#C0ECD5',
+        'dark-secondary': '#ABCFB5',
+        'dark-on-secondary': '#163724',
+        'dark-secondary-container': '#2F503C',
+        'dark-on-secondary-container': '#C6ECD0',
+        'dark-tertiary': '#EDBF7A',
+        'dark-on-tertiary': '#432C00',
+        'dark-tertiary-container': '#5D3F04',
+        'dark-on-tertiary-container': '#FFDDAF',
+        'dark-background': '#121A17',
+        'dark-on-background': '#F3F5F1',
+        'dark-surface': '#1D2923',
+        'dark-surface-container-low': '#18221D',
+        'dark-surface-container': '#23312A',
+        'dark-surface-container-high': '#26352D',
+        'dark-on-surface': '#F3F5F1',
+        'dark-on-surface-variant': '#B2BDB5',
+        'dark-outline': '#8B938D',
+        'dark-outline-variant': '#35443B',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        '2xl': '24px',
+        '3xl': '32px',
+        'sidebar-expanded': '250px',
+        'sidebar-collapsed': '76px',
+        'header-height': '72px',
+      },
+      fontFamily: {
+        'headline': ['"Roboto"', 'sans-serif'],
+        'title': ['"Roboto"', 'sans-serif'],
+        'body': ['"Roboto"', 'sans-serif'],
+        'label': ['"Roboto"', 'sans-serif'],
+        'mono': ['"Roboto Mono"', 'monospace'],
+      },
+      fontSize: {
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.15px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.5px', fontWeight: '500' }],
+        'arabic-headline': ['28px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    html[dir="rtl"] body { font-family: "IBM Plex Sans Arabic", "Roboto", sans-serif; }
+  </style>
+</head>
+<body class="bg-light-background dark:bg-dark-background text-light-on-background dark:text-dark-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex w-full" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Collapsible Sidebar -->
+    <aside id="app-sidebar" class="min-h-[1024px] w-sidebar-expanded shrink-0 bg-light-surface dark:bg-dark-surface border-e border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between transition-all duration-surface-enter ease-surface-enter" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div>
+        <div class="h-header-height px-5 flex items-center justify-between border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <a href="../dashboard-overview/DashboardOverview.html" class="flex items-center gap-3 min-w-0">
+            <div class="w-9 h-9 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5 text-light-on-primary dark:text-dark-on-primary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+                <path d="M9 7h6M9 11h4"></path>
+              </svg>
+            </div>
+            <div class="sidebar-label truncate">
+              <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface block leading-tight" data-i18n="brand">BookNest Admin</span>
+              <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-i18n="university">Al-Noor University</span>
+            </div>
+          </a>
+          <button id="sidebar-collapse-btn" type="button" aria-label="Toggle sidebar" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu_open</span>
+          </button>
+        </div>
+
+        <nav aria-label="Primary navigation" class="p-3 flex flex-col gap-1">
+          <a href="../dashboard-overview/DashboardOverview.html" title="Dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">dashboard</span>
+            <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_dashboard">Dashboard</span>
+          </a>
+          <a href="../books-management/BooksManagement.html" aria-current="page" title="Books Management" class="flex items-center gap-3 px-3 py-2.5 rounded bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-lg shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">menu_book</span>
+            <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_books">Books Management</span>
+          </a>
+          <a href="../members-management/MembersManagement.html" title="Members Management" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">people</span>
+            <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_members">Members Management</span>
+          </a>
+          <a href="../borrowings-returns/BorrowingsReturns.html" title="Borrowings &amp; Returns" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">assignment_return</span>
+            <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_borrowings">Borrowings &amp; Returns</span>
+          </a>
+          <a href="../reservations-payments/ReservationsPayments.html" title="Reservations &amp; Payments" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">payments</span>
+            <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_reservations">Reservations &amp; Payments</span>
+          </a>
+          <a href="../reports-analytics/ReportsAnalytics.html" title="Reports &amp; Analytics" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">analytics</span>
+            <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_reports">Reports &amp; Analytics</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-3 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+        <button type="button" title="Help &amp; Support" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">help</span>
+          <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_help">Help &amp; Support</span>
+        </button>
+        <button type="button" title="Settings" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">settings</span>
+          <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_settings">Settings</span>
+        </button>
+        <button type="button" title="Admin Profile" class="flex items-center gap-3 px-3 py-2 rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">account_circle</span>
+          <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_profile">Admin Profile</span>
+        </button>
+        <button type="button" title="Logout" class="flex items-center gap-3 px-3 py-2 rounded text-error dark:text-dark-tertiary hover:bg-error-container dark:hover:bg-dark-surface-container-high">
+          <span class="material-symbols-outlined text-title-lg shrink-0" aria-hidden="true">logout</span>
+          <span class="sidebar-label font-label text-label-lg truncate" data-i18n="nav_logout">Logout</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="h-header-height bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-6 flex items-center justify-between gap-4 sticky top-0 z-20">
+        <nav aria-label="Breadcrumb" class="flex items-center gap-2 text-body-sm">
+          <span class="font-body text-light-on-surface-variant dark:text-dark-on-surface-variant" data-i18n="brand">BookNest Admin</span>
+          <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">chevron_right</span>
+          <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="nav_books">Books Management</span>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="relative hidden md:flex items-center w-64">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search books, members, ISBN..." class="w-full ps-10 pe-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+          </div>
+          <button id="lang-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface" aria-label="Switch language">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">language</span>
+            <span id="lang-label" class="font-label text-label-md">EN</span>
+          </button>
+          <button id="theme-toggle-btn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface" aria-label="Toggle theme">
+            <span id="theme-icon" class="material-symbols-outlined text-title-md" aria-hidden="true">light_mode</span>
+            <span id="theme-label" class="font-label text-label-md hidden sm:inline">Light</span>
+          </button>
+          <button type="button" aria-label="Notifications (4 unread)" class="relative w-9 h-9 rounded flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span aria-hidden="true" class="absolute -top-1 -end-1 inline-flex items-center justify-center min-w-4 h-4 px-1 rounded-full bg-error text-on-error font-label text-label-sm tabular-nums">4</span>
+          </button>
+          <div class="flex items-center gap-2.5 ps-2 border-s border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-label text-label-md shrink-0">TM</div>
+            <div class="hidden xl:block leading-tight">
+              <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface block" data-i18n="admin_name">Dr. Tariq Al-Mansoor</span>
+              <span class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant block" data-i18n="admin_role">Chief Librarian</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="p-6 lg:p-8 flex flex-col gap-6">
+
+        <!-- Page Header -->
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-i18n="page_title">Books Management</h1>
+            <p class="font-body text-body-md text-light-secondary dark:text-dark-on-surface-variant mt-1" data-i18n="page_subtitle">Manage your library collection and book inventory.</p>
+          </div>
+          <button id="open-add-book-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-hover dark:hover:bg-dark-primary-hover">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">add</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg" data-i18n="add_book">Add New Book</span>
+          </button>
+        </div>
+
+        <!-- 4 Summary Statistics Cards -->
+        <section aria-label="Inventory summary" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-stretch">
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-4 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Total Books</span>
+              <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">48,920</p>
+            </div>
+            <div class="w-10 h-10 rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-primary dark:text-dark-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">library_books</span>
+            </div>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-4 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Available Copies</span>
+              <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">45,362</p>
+            </div>
+            <div class="w-10 h-10 rounded bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+            </div>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-4 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Borrowed Copies</span>
+              <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">3,412</p>
+            </div>
+            <div class="w-10 h-10 rounded bg-info-container text-on-info-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">assignment</span>
+            </div>
+          </article>
+          <article class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-4 flex items-center justify-between">
+            <div>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Out of Stock</span>
+              <p class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface tabular-nums mt-1">146</p>
+            </div>
+            <div class="w-10 h-10 rounded bg-error-container text-on-error-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">inventory_2</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Search & Filter Bar -->
+        <section aria-label="Search and filters" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-4 flex flex-wrap items-center gap-3">
+          <div class="relative flex-1 min-w-64">
+            <span class="material-symbols-outlined text-title-lg text-light-on-surface-variant dark:text-dark-on-surface-variant absolute start-3 top-2.5 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search by title, author, or ISBN..." class="w-full ps-10 pe-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-md focus:border-light-primary dark:focus:border-dark-primary focus:ring-1 focus:ring-light-primary dark:focus:ring-dark-primary focus:outline-none">
+          </div>
+          <select aria-label="Category filter" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+            <option>All Categories</option>
+            <option>Computer Science</option>
+            <option>Economics</option>
+            <option>Chemistry</option>
+            <option>Literature</option>
+            <option>Mathematics</option>
+          </select>
+          <select aria-label="Availability filter" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+            <option>All Availability</option>
+            <option>Available</option>
+            <option>Partially Available</option>
+            <option>Unavailable</option>
+          </select>
+          <select aria-label="Publication year" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+            <option>Any Year</option>
+            <option>2024–2026</option>
+            <option>2020–2023</option>
+            <option>Before 2020</option>
+          </select>
+          <select aria-label="Sort by" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+            <option>Sort: Popularity</option>
+            <option>Sort: Title (A–Z)</option>
+            <option>Sort: Newest</option>
+          </select>
+          <button type="button" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-md">Clear Filters</button>
+        </section>
+
+        <!-- Books Data Table -->
+        <section data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-light-surface dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-start border-collapse">
+              <thead class="bg-light-surface-container-low dark:bg-dark-surface-container border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <tr>
+                  <th scope="col" class="px-4 py-3 text-start font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Book</th>
+                  <th scope="col" class="px-4 py-3 text-start font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Author</th>
+                  <th scope="col" class="px-4 py-3 text-start font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">ISBN</th>
+                  <th scope="col" class="px-4 py-3 text-start font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Category</th>
+                  <th scope="col" class="px-4 py-3 text-end font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Copies</th>
+                  <th scope="col" class="px-4 py-3 text-end font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Fee</th>
+                  <th scope="col" class="px-4 py-3 text-start font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Status</th>
+                  <th scope="col" class="px-4 py-3 text-end font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant uppercase">Actions</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-12 rounded-xs bg-light-primary text-light-on-primary flex items-center justify-center font-label text-label-sm shrink-0">CS</div>
+                      <span class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Introduction to Algorithms (4th Ed.)</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Thomas H. Cormen</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">978-0-262-04630-5</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Computer Science</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">11 / 14</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$4.00</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Available</span></td>
+                  <td class="px-4 py-3 text-end">
+                    <div class="inline-flex items-center gap-1">
+                      <button type="button" aria-label="View details" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                      <button type="button" aria-label="Edit book" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).showModal()" aria-label="Delete book" class="w-8 h-8 rounded flex items-center justify-center text-error dark:text-dark-tertiary hover:bg-error-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-12 rounded-xs bg-light-secondary text-light-on-secondary flex items-center justify-center font-label text-label-sm shrink-0">SE</div>
+                      <span class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Clean Architecture</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Robert C. Martin</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">978-0-13-449416-6</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Computer Science</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">2 / 8</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$3.50</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm">Partially Available</span></td>
+                  <td class="px-4 py-3 text-end">
+                    <div class="inline-flex items-center gap-1">
+                      <button type="button" aria-label="View details" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                      <button type="button" aria-label="Edit book" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).showModal()" aria-label="Delete book" class="w-8 h-8 rounded flex items-center justify-center text-error dark:text-dark-tertiary hover:bg-error-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-12 rounded-xs bg-light-tertiary text-light-on-tertiary flex items-center justify-center font-label text-label-sm shrink-0">CH</div>
+                      <span class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Organic Chemistry</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Paula Yurkanis Bruice</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">978-0-13-404228-2</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Chemistry</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">0 / 10</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$4.50</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label text-label-sm">Unavailable</span></td>
+                  <td class="px-4 py-3 text-end">
+                    <div class="inline-flex items-center gap-1">
+                      <button type="button" aria-label="View details" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                      <button type="button" aria-label="Edit book" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).showModal()" aria-label="Delete book" class="w-8 h-8 rounded flex items-center justify-center text-error dark:text-dark-tertiary hover:bg-error-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-12 rounded-xs bg-deep-green text-light-on-primary flex items-center justify-center font-label text-label-sm shrink-0">EC</div>
+                      <span class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Principles of Economics (9th Ed.)</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">N. Gregory Mankiw</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">978-0-357-03831-4</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Economics</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">16 / 20</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$3.00</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Available</span></td>
+                  <td class="px-4 py-3 text-end">
+                    <div class="inline-flex items-center gap-1">
+                      <button type="button" aria-label="View details" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                      <button type="button" aria-label="Edit book" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).showModal()" aria-label="Delete book" class="w-8 h-8 rounded flex items-center justify-center text-error dark:text-dark-tertiary hover:bg-error-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-high">
+                  <td class="px-4 py-3">
+                    <div class="flex items-center gap-3">
+                      <div class="w-9 h-12 rounded-xs bg-info text-on-info flex items-center justify-center font-label text-label-sm shrink-0">MA</div>
+                      <span class="font-body text-body-md font-medium text-light-on-surface dark:text-dark-on-surface">Linear Algebra and Its Applications</span>
+                    </div>
+                  </td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Gilbert Strang</td>
+                  <td class="px-4 py-3 font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">978-0-98-023277-6</td>
+                  <td class="px-4 py-3 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Mathematics</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">12 / 15</td>
+                  <td class="px-4 py-3 text-end font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">$3.00</td>
+                  <td class="px-4 py-3"><span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-sm">Available</span></td>
+                  <td class="px-4 py-3 text-end">
+                    <div class="inline-flex items-center gap-1">
+                      <button type="button" aria-label="View details" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">visibility</span></button>
+                      <button type="button" aria-label="Edit book" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span></button>
+                      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).showModal()" aria-label="Delete book" class="w-8 h-8 rounded flex items-center justify-center text-error dark:text-dark-tertiary hover:bg-error-container dark:hover:bg-dark-surface-container"><span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination -->
+          <div class="flex flex-wrap items-center justify-between gap-4 px-4 py-3 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container-low">
+            <div class="flex items-center gap-3">
+              <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Showing 1–5 of 48,920 books</span>
+              <select aria-label="Rows per page" class="px-2 py-1 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface font-body text-body-sm">
+                <option>10 / page</option>
+                <option>25 / page</option>
+                <option>50 / page</option>
+              </select>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">Previous</button>
+              <button type="button" class="px-3 py-1.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md tabular-nums">1</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md tabular-nums">2</button>
+              <button type="button" class="px-3 py-1.5 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">Next</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Book Modal -->
+  <dialog id="add-book-dialog" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-lg bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-2xl backdrop:bg-deep-green/50">
+    <header class="flex items-start justify-between gap-4 px-6 py-4 border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div>
+        <h2 class="font-title text-title-lg text-light-on-surface dark:text-dark-on-surface">Add New Book</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-0.5">Duplicate ISBNs are automatically prevented.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;add-book-dialog&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <form class="p-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+      <label class="flex flex-col gap-1.5 md:col-span-2">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Book Title</span>
+        <input type="text" placeholder="e.g., Operating System Concepts" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Author</span>
+        <input type="text" placeholder="Abraham Silberschatz" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">ISBN</span>
+        <input type="text" placeholder="978-1-119-80036-1" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-mono text-mono-sm">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Category</span>
+        <select class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+          <option>Computer Science</option>
+          <option>Economics</option>
+          <option>Chemistry</option>
+        </select>
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Publisher &amp; Year</span>
+        <input type="text" placeholder="Wiley • 2024" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Total Copies</span>
+        <input type="number" value="10" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums">
+      </label>
+      <label class="flex flex-col gap-1.5">
+        <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Borrowing Fee / Duration / Late Penalty</span>
+        <input type="text" value="$3.50 • 14 days • $1.00/day" class="px-3 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body text-body-md tabular-nums">
+      </label>
+    </form>
+    <footer class="flex items-center justify-end gap-3 px-6 py-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface">
+      <button type="button" onclick="document.getElementById(&#39;add-book-dialog&#39;).close()" class="px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;add-book-dialog&#39;).close()" class="px-4 py-2 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg">Save Book</button>
+    </footer>
+  </dialog>
+
+  <!-- Delete Confirmation Dialog -->
+  <dialog id="delete-book-dialog" role="alertdialog" data-component-id="modal-alert" data-component-type="modal" data-component-variant="alert" class="rounded-lg bg-light-surface dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant p-0 w-full max-w-md backdrop:bg-deep-green/50">
+    <header class="px-6 pt-6 pb-2"><h2 class="font-title text-title-lg">Delete Book Record?</h2></header>
+    <div class="px-6 pb-6"><p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">This will permanently remove the title from the active catalogue. Active borrowings must be returned first.</p></div>
+    <footer class="flex items-center justify-end gap-3 px-6 py-4 border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface">
+      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).close()" class="px-4 py-2 rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-lg">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;delete-book-dialog&#39;).close()" class="px-4 py-2 rounded bg-error text-on-error font-label text-label-lg">Delete Book</button>
+    </footer>
+  </dialog>
+
+  <script>
+    (function () {
+      var html = document.documentElement;
+      var themeBtn = document.getElementById('theme-toggle-btn');
+      var themeIcon = document.getElementById('theme-icon');
+      var themeLabel = document.getElementById('theme-label');
+      var langBtn = document.getElementById('lang-toggle-btn');
+      var langLabel = document.getElementById('lang-label');
+      var sidebar = document.getElementById('app-sidebar');
+      var collapseBtn = document.getElementById('sidebar-collapse-btn');
+
+      document.getElementById('open-add-book-btn').addEventListener('click', function () {
+        document.getElementById('add-book-dialog').showModal();
+      });
+
+      var i18n = {
+        en: { brand: 'BookNest Admin', university: 'Al-Noor University', nav_dashboard: 'Dashboard', nav_books: 'Books Management', nav_members: 'Members Management', nav_borrowings: 'Borrowings & Returns', nav_reservations: 'Reservations & Payments', nav_reports: 'Reports & Analytics', nav_help: 'Help & Support', nav_settings: 'Settings', nav_profile: 'Admin Profile', nav_logout: 'Logout', admin_name: 'Dr. Tariq Al-Mansoor', admin_role: 'Chief Librarian', page_title: 'Books Management', page_subtitle: 'Manage your library collection and book inventory.', add_book: 'Add New Book' },
+        ar: { brand: 'بوك نيست للإدارة', university: 'جامعة النور', nav_dashboard: 'لوحة التحكم', nav_books: 'إدارة الكتب', nav_members: 'إدارة الأعضاء', nav_borrowings: 'الإعارة والإرجاع', nav_reservations: 'الحجوزات والمدفوعات', nav_reports: 'التقارير والتحليلات', nav_help: 'المساعدة والدعم', nav_settings: 'الإعدادات', nav_profile: 'ملف المشرف', nav_logout: 'تسجيل الخروج', admin_name: 'د. طارق المنصور', admin_role: 'أمين المكتبة الرئيسي', page_title: 'إدارة الكتب', page_subtitle: 'إدارة فهرس المكتبة ومخزون النسخ المتاحة.', add_book: 'إضافة كتاب جديد' }
+      };
+
+      function applyTheme(mode) {
+        if (mode === 'dark') { html.classList.add('dark'); themeIcon.textContent = 'dark_mode'; themeLabel.textContent = 'Dark'; }
+        else { html.classList.remove('dark'); themeIcon.textContent = 'light_mode'; themeLabel.textContent = 'Light'; }
+        try { localStorage.setItem('booknest_theme', mode); } catch (e) {}
+      }
+
+      function applyLang(lang) {
+        html.setAttribute('lang', lang);
+        html.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+        langLabel.textContent = lang.toUpperCase();
+        var dict = i18n[lang];
+        document.querySelectorAll('[data-i18n]').forEach(function (el) {
+          var key = el.getAttribute('data-i18n');
+          if (dict[key]) el.textContent = dict[key];
+        });
+        try { localStorage.setItem('booknest_lang', lang); } catch (e) {}
+      }
+
+      themeBtn.addEventListener('click', function () { applyTheme(html.classList.contains('dark') ? 'light' : 'dark'); });
+      langBtn.addEventListener('click', function () { applyLang(html.getAttribute('lang') === 'ar' ? 'en' : 'ar'); });
+      collapseBtn.addEventListener('click', function () {
+        var collapsed = sidebar.classList.toggle('w-sidebar-collapsed');
+        sidebar.classList.toggle('w-sidebar-expanded', !collapsed);
+        sidebar.querySelectorAll('.sidebar-label').forEach(function (el) { el.classList.toggle('hidden', collapsed); });
+      });
+
+      try {
+        if (localStorage.getItem('booknest_theme') === 'dark') applyTheme('dark');
+        if (localStorage.getItem('booknest_lang') === 'ar') applyLang('ar');
+      } catch (e) {}
+    })();
+  </script>
+
+
+</body></html>

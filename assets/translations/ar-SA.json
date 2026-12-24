@@ -1,0 +1,563 @@
+{
+  "brand": "بوك نيست للإدارة",
+  "university": "جامعة النور",
+  "admin": {
+    "name": "د. طارق المنصور",
+    "role": "أمين المكتبة الرئيسي",
+    "initials": "طم"
+  },
+  "nav": {
+    "dashboard": "لوحة التحكم",
+    "books": "إدارة الكتب",
+    "members": "إدارة الأعضاء",
+    "borrowings": "الإعارة والإرجاع",
+    "reservations": "الحجوزات والمدفوعات",
+    "reports": "التقارير والتحليلات",
+    "help": "المساعدة والدعم",
+    "settings": "الإعدادات",
+    "profile": "ملف المشرف",
+    "logout": "تسجيل الخروج",
+    "primary_label": "التنقل الرئيسي",
+    "utility_label": "الحساب والدعم",
+    "toggle_sidebar": "طي القائمة الجانبية",
+    "open_menu": "فتح قائمة التنقل",
+    "close_menu": "إغلاق قائمة التنقل"
+  },
+  "header": {
+    "breadcrumb_label": "مسار التنقل",
+    "search_placeholder": "ابحث عن كتاب، عضو، أو ISBN...",
+    "search_label": "البحث في المكتبة",
+    "switch_language": "تغيير اللغة",
+    "toggle_theme": "تغيير المظهر",
+    "theme_light": "فاتح",
+    "theme_dark": "داكن",
+    "notifications": "الإشعارات"
+  },
+  "actions": {
+    "retry": "إعادة المحاولة",
+    "refresh": "تحديث",
+    "export_summary": "تصدير الملخص"
+  },
+  "messages": {
+    "section_unavailable": "هذا القسم غير متاح بعد.",
+    "search_unavailable": "البحث العام غير متاح بعد.",
+    "summary_copied": "تم نسخ الملخص إلى الحافظة.",
+    "summary_copy_failed": "تعذر نسخ الملخص."
+  },
+  "common": {
+    "cancel": "إلغاء",
+    "close": "إغلاق",
+    "not_available": "—"
+  },
+  "months": {
+    "jan": "يناير",
+    "feb": "فبراير",
+    "mar": "مارس",
+    "apr": "أبريل",
+    "may": "مايو",
+    "jun": "يونيو",
+    "jul": "يوليو",
+    "aug": "أغسطس",
+    "sep": "سبتمبر",
+    "oct": "أكتوبر",
+    "nov": "نوفمبر",
+    "dec": "ديسمبر"
+  },
+  "dashboard": {
+    "title": "لوحة التحكم",
+    "subtitle": "مرحباً بعودتك، أيها المشرف. إليك ملخص عمليات المكتبة اليوم.",
+    "date_range_label": "النطاق الزمني",
+    "range": {
+      "last_30_days": "آخر 30 يوماً ({start} – {end})",
+      "fall_semester": "فصل الخريف {year}",
+      "academic_year": "العام الأكاديمي {year}"
+    },
+    "kpi": {
+      "total_books": "إجمالي الكتب",
+      "titles_owned": "{count} عنوان",
+      "total_members": "إجمالي الأعضاء",
+      "active_members": "{count} نشط",
+      "active_borrowings": "الإعارات النشطة",
+      "pending_requests": "{count} قيد الانتظار",
+      "overdue_books": "الكتب المتأخرة",
+      "overdue_rate": "نسبة التأخر {percent}%",
+      "available_copies": "النسخ المتاحة",
+      "in_stock": "{percent}% متوفر",
+      "total_revenue": "إجمالي الإيرادات",
+      "fees_and_fines": "الرسوم والغرامات"
+    },
+    "charts": {
+      "borrowings_title": "نظرة عامة على الإعارات",
+      "borrowings_subtitle": "حجم الإعارة الشهري ({range})",
+      "average_per_month": "المتوسط {value}/شهر",
+      "borrowings_semantics": "مخطط أعمدة الإعارات الشهرية",
+      "categories_title": "الكتب حسب التصنيف",
+      "titles": "عنوان",
+      "category_other": "أخرى",
+      "categories_semantics": "مخطط دائري للكتب حسب التصنيف",
+      "categories_empty": "لا توجد تصنيفات أو كتب بعد.",
+      "revenue_title": "الإيرادات الشهرية",
+      "revenue_subtitle": "رسوم الإعارة والغرامات المتأخرة",
+      "revenue_total": "الإجمالي {amount}",
+      "revenue_semantics": "مخطط خطي للإيرادات الشهرية"
+    },
+    "activity": {
+      "title": "النشاط الأخير",
+      "subtitle": "أحدث عمليات الإعارة والمدفوعات في الحرم الجامعي",
+      "view_all": "عرض الكل",
+      "empty": "لا يوجد نشاط أخير في هذه الفترة.",
+      "columns": {
+        "member": "اسم العضو",
+        "activity": "النشاط",
+        "book_title": "عنوان الكتاب",
+        "date": "التاريخ",
+        "status": "الحالة"
+      }
+    },
+    "due": {
+      "title": "مواعيد الإرجاع القادمة",
+      "window": "خلال 48 ساعة",
+      "empty": "لا توجد كتب مستحقة خلال 48 ساعة القادمة."
+    },
+    "popular": {
+      "title": "الكتب الأكثر استعارة",
+      "loans": "{count} استعارة",
+      "empty": "لا توجد سجلات إعارة بعد."
+    },
+    "notifications": {
+      "title": "أحدث الإشعارات",
+      "empty": "لا توجد إشعارات.",
+      "overdue": "{count} إشعار تأخر يحتاج إلى متابعة.",
+      "added_books": "تمت إضافة {count} عنواناً جديداً خلال آخر 7 أيام.",
+      "pending": "{count} طلب إعارة بانتظار الموافقة."
+    }
+  },
+  "activity": {
+    "borrowed": "استعارة",
+    "returned": "إرجاع",
+    "requested": "طلب إعارة",
+    "overdue": "متأخرة"
+  },
+  "status": {
+    "pending": "قيد الانتظار",
+    "active": "نشطة",
+    "completed": "مكتملة",
+    "overdue": "متأخرة"
+  },
+  "books": {
+    "title": "إدارة الكتب",
+    "subtitle": "إدارة فهرس المكتبة ومخزون النسخ المتاحة.",
+    "add": "إضافة كتاب جديد",
+    "edit": "تعديل الكتاب",
+    "stat": {
+      "total_books": "إجمالي الكتب",
+      "available_copies": "النسخ المتاحة",
+      "borrowed_copies": "النسخ المعارة",
+      "out_of_stock": "غير متوفر"
+    },
+    "filter": {
+      "search_hint": "ابحث بالعنوان أو المؤلف أو ISBN...",
+      "category_label": "تصفية التصنيف",
+      "all_categories": "كل التصنيفات",
+      "availability_label": "تصفية التوفر",
+      "all_availability": "كل حالات التوفر",
+      "sort_label": "ترتيب حسب",
+      "sort_popularity": "الترتيب: الأكثر شعبية",
+      "sort_title": "الترتيب: العنوان (أ–ي)",
+      "sort_newest": "الترتيب: الأحدث",
+      "clear": "مسح التصفية"
+    },
+    "availability": {
+      "available": "متوفر",
+      "partial": "متوفر جزئياً",
+      "unavailable": "غير متوفر"
+    },
+    "columns": {
+      "book": "الكتاب",
+      "author": "المؤلف",
+      "isbn": "ISBN",
+      "category": "التصنيف",
+      "copies": "النسخ",
+      "fee": "الرسم",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "view_details": "عرض التفاصيل",
+      "edit": "تعديل الكتاب",
+      "delete": "حذف الكتاب"
+    },
+    "pagination": {
+      "showing": "عرض {start}–{end} من {total} كتاب",
+      "per_page_label": "عدد الصفوف لكل صفحة",
+      "per_page": "{count} / صفحة",
+      "previous": "السابق",
+      "next": "التالي"
+    },
+    "empty": "لا توجد كتب تطابق البحث والتصفية.",
+    "form": {
+      "title_new": "إضافة كتاب جديد",
+      "title_edit": "تعديل الكتاب",
+      "subtitle": "يتم منع تكرار ISBN تلقائياً.",
+      "field_title": "عنوان الكتاب",
+      "field_title_hint": "مثال: مفاهيم أنظمة التشغيل",
+      "field_author": "المؤلف",
+      "field_isbn": "ISBN",
+      "field_category": "التصنيف",
+      "field_category_hint": "مثال: علوم الحاسوب",
+      "field_total": "إجمالي النسخ",
+      "field_fee": "رسم الإعارة (دولار)",
+      "save": "حفظ الكتاب"
+    },
+    "detail": {
+      "title": "تفاصيل الكتاب",
+      "author": "المؤلف",
+      "category": "التصنيف",
+      "isbn": "ISBN",
+      "copies": "النسخ المتاحة / الإجمالي",
+      "borrowed": "النسخ المعارة",
+      "fee": "رسم الإعارة",
+      "loans": "إجمالي الإعارات",
+      "added": "تاريخ الإضافة"
+    },
+    "errors": {
+      "title_required": "أدخل عنوان الكتاب.",
+      "isbn_invalid": "أدخل ISBN صحيحاً (من 10 إلى 13 رقماً).",
+      "isbn_duplicate": "هذا ISBN موجود بالفعل.",
+      "total_invalid": "يجب أن يكون عدد النسخ صفراً أو أكثر.",
+      "fee_invalid": "يجب أن يكون رسم الإعارة صفراً أو أكثر."
+    },
+    "messages": {
+      "saved": "تم حفظ الكتاب.",
+      "deleted": "تم حذف الكتاب."
+    },
+    "confirm_delete": {
+      "title": "حذف سجل الكتاب؟",
+      "message": "سيؤدي هذا إلى إزالة العنوان نهائياً من الفهرس. يجب إرجاع الإعارات النشطة أولاً.",
+      "action": "حذف الكتاب"
+    }
+  },
+  "members": {
+    "title": "إدارة الأعضاء",
+    "subtitle": "إدارة حسابات أعضاء المكتبة والغرامات المستحقة.",
+    "add": "إضافة عضو جديد",
+    "stat": {
+      "total": "إجمالي الأعضاء",
+      "active": "الأعضاء النشطون",
+      "suspended": "الأعضاء الموقوفون",
+      "new_this_month": "جدد هذا الشهر"
+    },
+    "filter": {
+      "search_hint": "ابحث بالاسم أو رقم الهاتف أو البريد الإلكتروني...",
+      "status_label": "حالة الحساب",
+      "all_statuses": "كل حالات الحساب",
+      "date_hint": "تاريخ التسجيل",
+      "clear_date": "مسح تصفية التاريخ"
+    },
+    "status": {
+      "active": "نشط",
+      "suspended": "موقوف"
+    },
+    "columns": {
+      "member": "العضو",
+      "contact": "الهاتف / البريد",
+      "registered": "تاريخ التسجيل",
+      "loans": "الإعارات",
+      "fines": "الغرامات",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "suspend": "إيقاف",
+      "activate": "تفعيل",
+      "edit_info": "تعديل البيانات",
+      "suspend_account": "إيقاف الحساب",
+      "activate_account": "تفعيل الحساب"
+    },
+    "profile": {
+      "total_borrowings": "إجمالي الإعارات",
+      "outstanding_fees": "الغرامات المستحقة",
+      "currently_borrowed": "المعار حالياً ({count})",
+      "no_current_loans": "لا توجد إعارات نشطة.",
+      "due_date": "الاستحقاق {date}"
+    },
+    "empty": "لا يوجد أعضاء يطابقون البحث والتصفية.",
+    "form": {
+      "title_new": "إضافة عضو جديد",
+      "title_edit": "تعديل العضو",
+      "name": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "الهاتف",
+      "status": "حالة الحساب",
+      "save": "حفظ العضو"
+    },
+    "errors": {
+      "name_required": "أدخل اسم العضو.",
+      "email_invalid": "أدخل بريداً إلكترونياً صحيحاً."
+    },
+    "messages": {
+      "saved": "تم حفظ العضو.",
+      "status_updated": "تم تحديث حالة العضو."
+    },
+    "confirm_suspend": {
+      "title": "تأكيد إيقاف الحساب",
+      "message": "إيقاف حساب هذا العضو يمنع طلبات الإعارة والحجز الجديدة فوراً حتى إعادة التفعيل."
+    },
+    "confirm_activate": {
+      "title": "تفعيل حساب العضو؟",
+      "message": "سيتمكن العضو من استعارة الكتب وحجزها مرة أخرى."
+    }
+  },
+  "borrowings": {
+    "title": "الإعارة والإرجاع",
+    "subtitle": "متابعة طلبات الإعارة والإرجاع والكتب المتأخرة.",
+    "stat": {
+      "pending": "الطلبات المعلقة",
+      "active": "الإعارات النشطة",
+      "returned": "الكتب المرتجعة",
+      "overdue": "الإعارات المتأخرة"
+    },
+    "tabs": {
+      "pending": "الطلبات المعلقة ({count})",
+      "active": "الإعارات النشطة",
+      "returned": "المرتجعة",
+      "overdue": "المتأخرة ({count})"
+    },
+    "columns": {
+      "id": "المعرف",
+      "member": "العضو",
+      "book": "عنوان الكتاب",
+      "due": "تاريخ الاستحقاق",
+      "fee": "الرسم",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "due": {
+      "in_days": "({count} يوم)",
+      "days_left": "متبقي {count} يوم",
+      "days_overdue": "متأخر {count} يوم",
+      "due_today": "مستحق اليوم"
+    },
+    "actions": {
+      "approve": "موافقة",
+      "reject": "رفض",
+      "confirm_return": "تأكيد الإرجاع",
+      "register_return": "تسجيل الإرجاع",
+      "approve_request": "موافقة على الطلب",
+      "reject_request": "رفض الطلب"
+    },
+    "detail": {
+      "title": "تفاصيل الإعارة",
+      "member": "العضو",
+      "book": "الكتاب",
+      "borrow_date": "تاريخ الإعارة",
+      "expected_return": "الإرجاع المتوقع",
+      "fee": "رسم الإعارة",
+      "penalty": "غرامة التأخير"
+    },
+    "timeline": {
+      "title": "المسار الزمني",
+      "empty": "لا توجد أحداث بعد.",
+      "request": "تقديم الطلب",
+      "approved": "الموافقة على الطلب",
+      "returned": "تسجيل الإرجاع"
+    },
+    "empty": "لا توجد سجلات إعارة في هذه القائمة.",
+    "confirm_approve": {
+      "title": "الموافقة على طلب الإعارة؟",
+      "message": "تأكيد إعارة {book} إلى {member} لمدة 14 يوماً (الرسم: {fee})."
+    },
+    "confirm_reject": {
+      "title": "رفض طلب الإعارة؟",
+      "message": "سيتم إشعار العضو وإزالة الطلب."
+    },
+    "confirm_return": {
+      "title": "تسجيل الإرجاع؟",
+      "message": "تأكيد إرجاع {book} من {member}."
+    },
+    "messages": {
+      "approved": "تمت الموافقة على طلب الإعارة.",
+      "rejected": "تم رفض طلب الإعارة.",
+      "returned": "تم تسجيل الإرجاع."
+    },
+    "errors": {
+      "no_copies": "لا توجد نسخ متاحة لهذا الكتاب.",
+      "not_pending": "هذا الطلب لم يعد قيد الانتظار.",
+      "already_returned": "تم إرجاع هذا الكتاب بالفعل.",
+      "not_found": "سجل الإعارة هذا لم يعد موجوداً."
+    }
+  },
+  "reservations": {
+    "title": "الحجوزات والمدفوعات",
+    "subtitle": "إدارة قوائم انتظار الحجوزات والمعاملات المالية المؤكدة.",
+    "tabs": {
+      "reservations": "حجوزات الكتب",
+      "payments": "إدارة المدفوعات"
+    },
+    "stat": {
+      "total": "إجمالي الحجوزات",
+      "pending": "الحجوزات المعلقة",
+      "ready": "جاهز للاستلام",
+      "cancelled": "الحجوزات الملغاة"
+    },
+    "queue_title": "قائمة حجوزات الكتب",
+    "columns": {
+      "id": "معرف الحجز",
+      "member": "العضو",
+      "book": "عنوان الكتاب",
+      "expires": "ينتهي",
+      "queue": "الدور",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "status": {
+      "pending": "قيد الانتظار",
+      "ready": "جاهز للاستلام",
+      "completed": "مكتمل",
+      "cancelled": "ملغى"
+    },
+    "actions": {
+      "approve": "موافقة",
+      "complete": "تحديد كمكتمل"
+    },
+    "empty": "لا توجد حجوزات بعد.",
+    "messages": {
+      "approved": "تمت الموافقة على الحجز. الكتاب جاهز للاستلام.",
+      "completed": "تم إكمال الحجز."
+    },
+    "errors": {
+      "not_pending": "لا يمكن الموافقة على هذا الحجز.",
+      "not_ready": "هذا الحجز غير جاهز للاستلام.",
+      "not_found": "هذا الحجز لم يعد موجوداً."
+    }
+  },
+  "payments": {
+    "title": "إدارة المدفوعات",
+    "export": "تصدير السجلات",
+    "stat": {
+      "total_revenue": "إجمالي الإيرادات",
+      "borrowing_fees": "رسوم الإعارة",
+      "late_penalties": "غرامات التأخير",
+      "pending": "المدفوعات المعلقة"
+    },
+    "columns": {
+      "id": "معرف المعاملة",
+      "member": "العضو",
+      "type": "النوع",
+      "amount": "المبلغ",
+      "method": "الطريقة",
+      "status": "الحالة",
+      "receipt": "الإيصال"
+    },
+    "types": {
+      "borrowing_fee": "رسم إعارة",
+      "late_penalty": "غرامة إرجاع متأخر",
+      "other": "أخرى"
+    },
+    "status": {
+      "paid": "مدفوع",
+      "pending": "قيد الانتظار",
+      "failed": "فشل"
+    },
+    "receipt": {
+      "view": "عرض الإيصال",
+      "awaiting": "بانتظار التأكيد",
+      "declined": "مرفوض",
+      "title": "إيصال المعاملة • {id}",
+      "member": "العضو",
+      "book": "الكتاب المرتبط",
+      "type": "نوع الدفع",
+      "amount": "المبلغ المؤكد"
+    },
+    "empty": "لا توجد مدفوعات بعد.",
+    "messages": {
+      "exported": "تم نسخ سجلات المدفوعات إلى الحافظة.",
+      "export_failed": "تعذر نسخ سجلات المدفوعات."
+    }
+  },
+  "reports": {
+    "title": "التقارير والتحليلات",
+    "subtitle": "مراقبة أداء المكتبة وتصدير التقارير التشغيلية.",
+    "filter": {
+      "range": "النطاق الزمني المسبق",
+      "range_last_30": "آخر 30 يوماً",
+      "range_fall": "فصل الخريف ({range})",
+      "range_year": "العام الأكاديمي {year}",
+      "start": "تاريخ البداية",
+      "end": "تاريخ النهاية",
+      "category": "تصنيف الكتاب",
+      "type": "نوع التقرير",
+      "type_all": "كل أنواع التقارير"
+    },
+    "categories": {
+      "circulation": "الإعارة",
+      "financial": "المالية",
+      "members": "الأعضاء"
+    },
+    "kpi": {
+      "total_borrowings": "إجمالي الإعارات",
+      "total_returns": "إجمالي الإرجاعات",
+      "avg_duration": "متوسط المدة",
+      "avg_days": "{value} يوم",
+      "overdue_rate": "نسبة التأخر",
+      "total_revenue": "إجمالي الإيرادات",
+      "active_members": "الأعضاء النشطون"
+    },
+    "charts": {
+      "borrowings_title": "الإعارات مقابل الإرجاعات",
+      "legend_borrowed": "مُعارة",
+      "legend_returned": "مُرجعة",
+      "semantics": "مخطط مقارنة الإعارات والإرجاعات",
+      "popular_title": "الكتب الأكثر استعارة",
+      "popular_empty": "لا توجد سجلات إعارة بعد."
+    },
+    "generated": {
+      "title": "التقارير المُنشأة"
+    },
+    "columns": {
+      "name": "اسم التقرير",
+      "category": "التصنيف",
+      "date": "تاريخ الإنشاء",
+      "period": "الفترة",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "status": {
+      "ready": "جاهز"
+    },
+    "names": {
+      "circulation": "تدقيق إعارة الفصل الدراسي",
+      "revenue": "سجل الإيرادات والغرامات",
+      "overdue": "تقرير المتأخرات",
+      "members": "ملخص الأعضاء"
+    },
+    "actions": {
+      "view": "عرض",
+      "csv": "CSV"
+    },
+    "csv": {
+      "column": "المؤشر",
+      "value": "القيمة"
+    },
+    "empty": "لا توجد تقارير تطابق التصفية المحددة.",
+    "errors": {
+      "range_invalid": "يجب أن يكون تاريخ البداية قبل تاريخ النهاية."
+    },
+    "messages": {
+      "csv_copied": "تم نسخ CSV إلى الحافظة.",
+      "csv_failed": "تعذر نسخ CSV."
+    }
+  },
+  "states": {
+    "loading": "جارٍ تحميل لوحة التحكم...",
+    "error_title": "تعذر تحميل لوحة التحكم",
+    "loading_generic": "جارٍ التحميل...",
+    "error_generic": "تعذر تحميل هذه الصفحة"
+  },
+  "errors": {
+    "network": "تحقق من اتصالك بالإنترنت ثم أعد المحاولة.",
+    "permission": "ليس لديك صلاحية لقراءة هذه البيانات.",
+    "index_required": "تحتاج قاعدة البيانات إلى فهرس لهذا الاستعلام. تحقق من إعدادات فهارس Firestore.",
+    "unexpected": "حدث خطأ ما. حاول مرة أخرى."
+  }
+}
