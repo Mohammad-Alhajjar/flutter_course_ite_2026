@@ -1,0 +1,398 @@
+# Implementation Brief: Theme Management Training App
+
+## 1. Project Context
+
+You are working on an existing Flutter training project. The purpose of
+this project is to demonstrate:
+
+-   Light and dark theme support.
+-   State management using **BLoC**.
+-   Fetching product data from a backend through a service layer.
+-   Connecting BLoC state to Flutter user interfaces.
+-   Persisting the selected theme preference using
+    **`shared_preferences`**.
+
+The existing project architecture contains these layers:
+
+``` text
+lib/
+├── pages/
+├── services/
+├── models/
+├── blocs/
+└── core/
+```
+
+Your task is to implement the application screens and the supporting
+logic while following the established conventions in the supplied
+reference project.
+
+## 2. Mandatory Reference-Code Inspection
+
+Before writing or modifying any code, carefully inspect:
+
+``` text
+ai_guider/
+└── base_project/
+    └── lib/
+```
+
+Treat `ai_guider/base_project/lib` as the **authoritative coding
+reference** for this task.
+
+Inspect the relevant files and understand the existing implementation
+patterns for:
+
+1.  **Services**
+    -   How API requests are made.
+    -   How the backend base URL and endpoints are configured.
+    -   How request parameters, headers, and responses are handled.
+    -   How errors and exceptions are represented and propagated.
+    -   How service methods return data.
+2.  **BLoCs**
+    -   How BLoC classes are structured.
+    -   How events and states are defined and named.
+    -   How services are injected into or accessed by BLoCs.
+    -   How asynchronous requests, loading states, success states, and
+        error states are handled.
+    -   How events are dispatched and how states are emitted.
+3.  **Pages and widgets**
+    -   How pages create, provide, or access BLoCs.
+    -   How the UI reacts to BLoC states.
+    -   How events are dispatched from UI interactions.
+    -   How navigation and reusable widgets are implemented, where
+        relevant.
+4.  **Models**
+    -   How JSON responses are parsed.
+    -   How model constructors, fields, nullability, and `fromJson`
+        methods are written.
+    -   How model objects are passed between services, BLoCs, and pages.
+
+Do not start implementation until you have inspected enough of the
+reference code to understand these patterns. Follow the existing project
+conventions instead of introducing a different architecture or coding
+style.
+
+If a reference implementation is unclear, inspect related files and
+trace how the service, BLoC, model, and page work together.
+
+## 3. Existing Project Core: Strictly Protected Files
+
+Inspect the current project's `lib/core` directory.
+
+Two existing parts of `core` are already implemented and must be reused
+exactly as they are:
+
+### 3.1 Theme BLoC
+
+The project contains a theme-related BLoC under:
+
+``` text
+lib/core/blocs/
+```
+
+This BLoC contains the theme state and theme-changing logic.
+
+**Do not modify, rename, replace, refactor, or recreate this BLoC.**
+
+Use its existing public API: inspect its events, states, and methods,
+then integrate with it from the application UI.
+
+Do not create a second theme BLoC or duplicate its responsibilities.
+
+### 3.2 Theme Definitions
+
+The project also contains the application's theme definitions under:
+
+``` text
+lib/core/theme/
+```
+
+These definitions are the source of truth for the application's visual
+themes.
+
+**Do not modify, rename, replace, or recreate any existing theme
+definitions.**
+
+Use the existing light and dark themes when configuring the application
+and building its screens. Do not hardcode a separate color system that
+conflicts with the supplied theme.
+
+If the current app entry point already connects the theme BLoC to
+`MaterialApp` (or an equivalent app-level widget), preserve that
+integration. If integration is incomplete, make only the minimum
+necessary changes outside the protected theme files to connect the
+existing BLoC and theme definitions.
+
+## 4. Screens to Implement
+
+Build the following three screens.
+
+### 4.1 Home Page
+
+Create the main page that displays products retrieved from the backend.
+
+Requirements:
+
+-   Fetch products through the existing service-layer approach
+    demonstrated in `base_project`.
+-   Use or create a product model that follows the reference project's
+    model conventions.
+-   Use a products BLoC, following the reference BLoC architecture, to
+    manage the product-fetching process.
+-   Display an appropriate loading UI while products are being fetched.
+-   Display the products when the request succeeds.
+-   Display a clear error state if the request fails.
+-   Handle an empty product list gracefully.
+-   Use the existing application theme so the page adapts correctly to
+    both light and dark modes.
+-   Make each product item navigable to its product details page.
+-   Pass the selected product to the details page using the cleanest
+    approach consistent with the existing project.
+
+Do not invent backend endpoints, response fields, or request parameters.
+Discover them from the existing project configuration, reference code,
+or already available backend-related files. If the endpoint or response
+structure cannot be established, report exactly what is missing instead
+of guessing.
+
+### 4.2 Product Details Page
+
+Create a page that displays the details of the selected product.
+
+Requirements:
+
+-   Display the relevant product information available in the existing
+    product model and backend response.
+-   Receive the selected product from the home page using the project's
+    established navigation approach.
+-   Keep the implementation consistent with the existing model and UI
+    conventions.
+-   Use the application's existing theme definitions for all relevant
+    colors and styling.
+-   Ensure the page looks correct in both light and dark modes.
+-   Handle optional or missing product fields safely. Do not assume that
+    every backend field is non-null.
+
+Do not add unsupported product fields or fabricate product information.
+
+### 4.3 Settings Page
+
+Create a settings page containing a theme-selection switch.
+
+Requirements:
+
+-   Display a clear setting that allows the user to switch between light
+    mode and dark mode.
+-   The switch must reflect the **current theme state** from the
+    existing theme BLoC.
+-   When the user changes the switch, dispatch the appropriate event to
+    the existing theme BLoC.
+-   Do not maintain a separate local theme state that can become
+    inconsistent with the theme BLoC.
+-   Use the existing theme definitions and ensure the whole application
+    updates when the theme changes.
+-   Use `shared_preferences` to persist the selected theme.
+-   When the application starts, restore the saved theme preference so
+    the user's previous selection is applied.
+-   If no preference has been saved yet, preserve the project's existing
+    default theme behavior.
+-   Keep persistence logic consistent with the existing architecture. If
+    the existing theme BLoC already supports persistence, use that
+    implementation rather than duplicating it.
+-   Do not modify the protected theme BLoC or theme files to add
+    persistence. If persistence is not already supported, implement the
+    smallest compatible integration outside those protected files and
+    explain where it belongs.
+
+The theme switch must remain synchronized with the actual application
+theme after navigation, rebuilds, and application restarts.
+
+## 5. Shared Preferences Requirements
+
+Use the `shared_preferences` package already available in the project,
+if present. Do not add a different storage package.
+
+For theme persistence:
+
+-   Store a simple, stable preference representing the selected theme,
+    such as a boolean indicating whether dark mode is enabled, or follow
+    the representation already used by the project.
+-   Use one consistent preference key.
+-   Read the saved value during application initialization, before or as
+    the app-level theme is initialized, according to the existing
+    architecture.
+-   Apply the restored value through the existing theme BLoC's supported
+    API.
+-   Save the new value whenever the user changes the theme.
+-   Handle the absence of a saved value without overriding the app's
+    established default.
+-   Avoid unnecessary repeated reads and writes.
+-   Handle asynchronous initialization safely so the app does not
+    briefly apply an incorrect theme or access an uninitialized BLoC.
+
+Do not create a parallel theme-management mechanism.
+
+## 6. Architecture and Code Organization
+
+Preserve the existing project architecture:
+
+``` text
+lib/
+├── pages/
+├── services/
+├── models/
+├── blocs/
+└── core/
+    ├── blocs/   # Existing theme BLoC: protected
+    └── theme/   # Existing theme definitions: protected
+```
+
+Add files only where needed and follow the naming, folder, and
+separation conventions found in `base_project`.
+
+Responsibilities should remain separated:
+
+-   **Pages:** UI composition, navigation, and dispatching BLoC events.
+-   **Services:** Backend communication and data retrieval.
+-   **Models:** Typed representation and JSON parsing of backend data.
+-   **BLoCs:** Managing feature state and coordinating asynchronous
+    operations.
+-   **Core:** Reusing the existing shared theme infrastructure.
+
+Do not put backend requests directly inside widgets or pages.
+
+Do not put substantial UI logic inside services or models.
+
+Do not introduce a new state-management solution or an alternative
+architecture.
+
+## 7. UI and Theme Requirements
+
+-   Use Flutter's existing Material components and the project's current
+    design conventions.
+-   Use the supplied theme definitions rather than duplicating theme
+    colors.
+-   Avoid hardcoded colors when a suitable theme color or color scheme
+    value exists.
+-   Ensure text, icons, cards, surfaces, borders, and other visible
+    elements remain readable in both themes.
+-   Keep the three pages visually consistent.
+-   Use responsive layouts that work on common phone screen sizes.
+-   Include sensible loading, empty, and error presentations on the home
+    page.
+-   Keep the implementation focused on the training purpose of the
+    project. Avoid unnecessary features or dependencies.
+
+## 8. Dependency and Scope Restrictions
+
+-   Prefer packages already declared in `pubspec.yaml`.
+-   Use `shared_preferences` for theme persistence.
+-   Do not add packages unless they are genuinely required and the
+    existing project cannot meet the requirement without them.
+-   Do not replace the existing HTTP client, BLoC setup, routing
+    approach, or dependency-injection approach.
+-   Do not make unrelated changes to existing features.
+-   Do not modify the protected files under `lib/core/blocs/` or
+    `lib/core/theme/`.
+
+## 9. Implementation Workflow
+
+Follow these steps in order.
+
+### Step 1 --- Inspect
+
+-   Inspect the full relevant structure of `ai_guider/base_project/lib`.
+-   Read the service, BLoC, page, and model examples.
+-   Inspect the current project's `lib` directory.
+-   Inspect `pubspec.yaml`, the app entry point, routing setup, and
+    relevant configuration.
+-   Inspect the existing theme BLoC and theme definitions without
+    modifying them.
+-   Identify the actual backend endpoint and response format from
+    available project evidence.
+
+### Step 2 --- Report Your Findings
+
+Before implementation, provide a concise summary of:
+
+-   The coding patterns found in the reference project.
+-   The existing theme BLoC API (events, states, and how it is
+    connected).
+-   The available theme definitions.
+-   The backend endpoint and product response structure, if
+    discoverable.
+-   The files you plan to create or modify.
+-   Any missing information that prevents a reliable implementation.
+
+Do not ask questions for information that can be discovered by
+inspecting the repository.
+
+### Step 3 --- Implement
+
+Implement the home page, product details page, and settings page.
+
+Create or update only the necessary services, models, feature BLoCs,
+pages, widgets, and app-level integration.
+
+Reuse the existing theme BLoC and theme definitions without modifying
+them.
+
+Implement theme preference restoration and persistence using
+`shared_preferences`, without duplicating existing functionality.
+
+### Step 4 --- Verify
+
+After implementation:
+
+-   Run `flutter analyze`.
+-   Resolve errors and warnings introduced by your changes.
+-   Run available tests if the project has them.
+-   Verify that product loading, success, empty, and error states are
+    handled.
+-   Verify navigation from the home page to product details.
+-   Verify that the settings switch reflects the actual theme BLoC
+    state.
+-   Verify that switching themes updates all three pages.
+-   Verify that the selected theme is restored after an application
+    restart.
+-   Check that no protected theme files were changed.
+-   Check that no unrelated project files were modified.
+
+If a command cannot be run in the current environment, state that
+clearly. Never claim that a check passed unless it was actually executed
+successfully.
+
+## 10. Final Report
+
+When the work is complete, provide:
+
+1.  A summary of the implemented screens and behavior.
+2.  A list of created files.
+3.  A list of modified files.
+4.  A brief explanation of how product data flows from the backend
+    through the service and BLoC to the UI.
+5.  A brief explanation of how theme state is restored and persisted.
+6.  The result of `flutter analyze` and any tests that were run.
+7.  Any remaining limitations or backend details that could not be
+    verified.
+
+## 11. Non-Negotiable Rules
+
+-   Inspect the reference project before coding.
+-   The reference project determines the coding style and implementation
+    patterns.
+-   Never modify the existing theme BLoC.
+-   Never modify the existing theme definitions.
+-   Never create a second theme BLoC.
+-   Never duplicate theme state or persistence logic.
+-   Never guess backend endpoints or JSON fields.
+-   Never place API calls directly in UI widgets.
+-   Never introduce an unrelated architecture or unnecessary
+    dependencies.
+-   Keep changes focused, consistent, null-safe, and maintainable.
+
+**Primary objective:** Implement the Home, Product Details, and Settings
+pages as a practical demonstration of backend data fetching with BLoC
+and application-wide light/dark theme switching, while preserving and
+reusing the existing theme infrastructure.

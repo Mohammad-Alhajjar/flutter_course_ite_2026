@@ -1,0 +1,18 @@
+{
+  "app_name": "Products Store",
+  "login": "Login",
+  "settings": "Settings",
+  "retry": "Retry",
+  "home_page": "Home Page",
+  "empty_data_message": "No data available",
+  "get_all_data_failure_message": "Failed to get all data, try again later",
+  "unknown_product": "Unknown product",
+  "product_details": "Product Details",
+  "description": "Description",
+  "reviews": "reviews",
+  "dark_mode": "Dark mode",
+  "dark_mode_subtitle": "Switch between light and dark theme",
+  "language": "Language",
+  "arabic": "Arabic",
+  "english": "English"
+}

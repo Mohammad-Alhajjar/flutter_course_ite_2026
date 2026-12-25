@@ -1,0 +1,18 @@
+{
+  "app_name": "متجر المنتجات",
+  "login": "تسجيل الدخول",
+  "settings": "الإعدادات",
+  "retry": "إعادة المحاولة",
+  "home_page": "الصفحة الرئيسية",
+  "empty_data_message": "لا توجد بيانات متاحة",
+  "get_all_data_failure_message": "فشل في جلب البيانات، حاول مرة أخرى لاحقاً",
+  "unknown_product": "منتج غير معروف",
+  "product_details": "تفاصيل المنتج",
+  "description": "الوصف",
+  "reviews": "تقييم",
+  "dark_mode": "الوضع الداكن",
+  "dark_mode_subtitle": "التبديل بين الوضع الفاتح والداكن",
+  "language": "اللغة",
+  "arabic": "العربية",
+  "english": "الإنجليزية"
+}
